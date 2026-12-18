@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <base target="_top">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YEC โหวตธีมงานเลี้ยงปีใหม่ 2570</title>
 
     <!-- ภาพตัวอย่างลิงก์ใน LINE / Facebook / Messenger -->
-    <!-- แก้ yecnewslineoa-hub เป็นชื่อบัญชี GitHub ของคุณ (2 จุด: og:url และ og:image) -->
+    <meta name="description" content="แตะเพื่อเลือกธีมงานเลี้ยงปีใหม่ที่คุณชอบที่สุด">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Yamato Eastern">
     <meta property="og:title" content="YEC โหวตธีมงานเลี้ยงปีใหม่ 2570">
@@ -17,17 +18,2029 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- พาไปหน้าโหวตจริงทันที -->
-    <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxLJCAMbLU05ZJmLoCgqIrMg2Ni271J6mlrEvd3f2pB2btDpJviiDyH_062OOc842izWQ/exec">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        location.replace('https://script.google.com/macros/s/AKfycbxLJCAMbLU05ZJmLoCgqIrMg2Ni271J6mlrEvd3f2pB2btDpJviiDyH_062OOc842izWQ/exec');
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Prompt', 'sans-serif'] },
+                    colors: {
+                        'yec-orange': '#F37021',
+                        'yec-light': '#FF8C42',
+                        'yec-dark': '#C2410C'
+                    }
+                }
+            }
+        };
     </script>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
     <style>
-        body { font-family: sans-serif; background: #FFF7ED; color: #334155; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; }
-        a { color: #F37021; font-weight: bold; }
+        body { font-family: 'Prompt', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .theme-card { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+        .theme-card:hover { transform: translateY(-4px); box-shadow: 0 18px 35px -12px rgba(243, 112, 33, .35); }
+        .theme-card.selected { box-shadow: 0 0 0 4px rgba(243, 112, 33, .30), 0 18px 35px -12px rgba(243, 112, 33, .45); }
+        .poster-frame { aspect-ratio: 9 / 16; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .fade-in { animation: fadeIn .25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
     </style>
 </head>
-<body>
-    <p>กำลังเปิดหน้าโหวต...<br><a href="https://script.google.com/macros/s/AKfycbxLJCAMbLU05ZJmLoCgqIrMg2Ni271J6mlrEvd3f2pB2btDpJviiDyH_062OOc842izWQ/exec">แตะที่นี่ถ้าหน้าไม่เปลี่ยน</a></p>
+<body class="bg-gradient-to-b from-orange-50 via-white to-orange-50/40 min-h-screen text-slate-800">
+
+    <!-- ========================================================= -->
+    <!-- DEVICE PICKER (ถามก่อนเข้าเว็บไซต์)                         -->
+    <!-- ========================================================= -->
+    <div id="device-picker" class="fixed inset-0 z-[70] bg-gradient-to-br from-orange-500 via-yec-orange to-amber-500 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg p-6 sm:p-8 text-center fade-in">
+            <img src="" data-yec-logo alt="YEC Yamato Eastern" class="h-14 w-auto mx-auto mb-4 select-none" draggable="false">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">โหวตธีม<span data-cfg="event">งานเลี้ยงปีใหม่</span> <span data-cfg="year">2570</span></h1>
+            <span data-beta class="hidden mt-2 px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-bold inline-block">BETA · ระบบทดลองใช้</span>
+            <p class="text-sm text-slate-500 mt-1 mb-6">คุณกำลังใช้งานผ่านอุปกรณ์ใด?</p>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <button id="pick-desktop" onclick="chooseDevice('desktop')"
+                    class="p-5 rounded-2xl border-2 border-orange-100 hover:border-yec-orange hover:bg-orange-50 transition-all flex flex-col items-center gap-2">
+                    <i data-lucide="monitor" class="w-12 h-12 text-yec-orange"></i>
+                    <span class="font-extrabold text-slate-800">คอมพิวเตอร์</span>
+                    <span class="text-[11px] text-slate-400">Desktop / Notebook</span>
+                </button>
+                <button id="pick-mobile" onclick="chooseDevice('mobile')"
+                    class="p-5 rounded-2xl border-2 border-orange-100 hover:border-yec-orange hover:bg-orange-50 transition-all flex flex-col items-center gap-2">
+                    <i data-lucide="smartphone" class="w-12 h-12 text-yec-orange"></i>
+                    <span class="font-extrabold text-slate-800">มือถือ</span>
+                    <span class="text-[11px] text-slate-400">Smartphone / Tablet</span>
+                </button>
+            </div>
+            <p id="device-hint" class="text-[11px] text-slate-400 mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-5">
+        <form onsubmit="handleAdminLogin(event)" class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-slate-800">เข้าสู่ระบบเจ้าหน้าที่</div>
+                        <div class="text-[11px] text-slate-400">Admin Login</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAdminLogin()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-400">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div>
+                <label for="admin-password" class="block text-sm font-semibold text-slate-700 mb-1.5">รหัสผ่าน</label>
+                <input type="password" id="admin-password" inputmode="text" autocomplete="current-password" required
+                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none font-medium">
+            </div>
+            <button type="submit" id="admin-login-btn"
+                class="w-full py-3 rounded-xl bg-slate-900 hover:bg-black text-white font-bold flex items-center justify-center gap-2 disabled:opacity-60">
+                <i data-lucide="log-in" class="w-4 h-4"></i><span>เข้าสู่ระบบ</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[75] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 space-y-4 fade-in">
+            <div id="confirm-title" class="font-extrabold text-lg text-slate-800"></div>
+            <div id="confirm-text" class="text-sm text-slate-600 leading-relaxed"></div>
+            <input id="confirm-input" type="text" inputmode="numeric" autocomplete="off" oninput="checkConfirmInput()"
+                class="hidden w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none font-bold text-center text-lg tracking-widest">
+            <div class="flex gap-2 justify-end">
+                <button onclick="resolveConfirm(false)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-sm">ยกเลิก</button>
+                <button id="confirm-ok" onclick="resolveConfirm(true)" class="disabled:opacity-40 px-4 py-2.5 rounded-xl bg-yec-orange hover:bg-yec-dark text-white font-bold text-sm">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE LIGHTBOX -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-[65] bg-black/85 flex items-center justify-center p-4 cursor-zoom-out">
+        <img id="lightbox-img" src="" alt="" class="max-h-[92vh] max-w-full rounded-2xl shadow-2xl fade-in">
+        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-slate-800 flex items-center justify-center shadow">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur border-b border-orange-100 sticky top-0 z-40 shadow-sm">
+        <div id="header-inner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="" data-yec-logo alt="YEC Yamato Eastern" class="h-10 sm:h-12 w-auto shrink-0 select-none" draggable="false">
+                    <div class="min-w-0">
+                        <h1 class="text-sm sm:text-lg font-extrabold text-slate-800 leading-tight flex items-center">
+                            <span>โหวตธีม<span data-cfg="event">งานเลี้ยงปีใหม่</span> <span data-cfg="year">2570</span></span>
+                            <button id="admin-dot" type="button" onclick="openAdminEntry()" aria-label="Admin"
+                                class="ml-1.5 p-1.5 -m-1 rounded-full inline-flex items-center justify-center focus:outline-none">
+                                <span class="block w-2 h-2 rounded-full bg-black"></span>
+                            </button>
+                            <span data-beta class="hidden ml-2 px-1.5 py-0.5 rounded-md border border-yec-orange bg-orange-50 text-yec-orange text-[10px] font-extrabold tracking-wider leading-none">BETA</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 truncate">Yamato Eastern Co., Ltd. — Theme Voting</p>
+                    </div>
+                </div>
+                <div id="admin-nav" class="hidden w-full md:w-auto">
+                    <div class="bg-slate-100 p-1.5 rounded-2xl flex items-center gap-1 shadow-inner flex-wrap justify-center">
+                        <button id="tab-vote-btn" onclick="switchTab('vote')"></button>
+                        <button id="tab-report-btn" onclick="switchTab('report')"></button>
+                        <button id="tab-settings-btn" onclick="switchTab('settings')"></button>
+                        <button onclick="adminLogout()" class="px-3 py-2 rounded-xl font-semibold text-sm flex items-center gap-1.5 text-rose-600 hover:bg-white/70">
+                            <i data-lucide="log-out" class="w-4 h-4"></i><span>ออก</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- BETA BANNER -->
+        <div id="beta-banner" class="hidden mb-5 px-4 py-3 rounded-2xl bg-amber-50 border-2 border-dashed border-amber-300 text-amber-900 text-xs sm:text-sm flex items-center gap-2.5">
+            <i data-lucide="flask-conical" class="w-5 h-5 shrink-0 text-amber-600"></i>
+            <span><b>ระบบทดลองใช้ (Beta)</b> — อยู่ระหว่างทดสอบ ผลโหวตช่วงนี้อาจถูกรีเซ็ตก่อนเปิดใช้งานจริง</span>
+        </div>
+
+        <!-- LOADING -->
+        <section id="section-loading" class="py-24 flex flex-col items-center justify-center gap-3 text-slate-400">
+            <i data-lucide="loader-2" class="w-10 h-10 animate-spin text-yec-orange"></i>
+            <span class="text-sm">กำลังโหลดข้อมูล...</span>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PUBLIC: VOTE                                               -->
+        <!-- ========================================================= -->
+        <section id="section-vote" class="hidden space-y-6">
+            <div class="text-center space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-orange-100 text-yec-orange">🎉 <span data-cfg="event">งานเลี้ยงปีใหม่</span> <span data-cfg="year">2570</span></span>
+                <h2 id="vote-heading" class="text-3xl font-extrabold text-slate-800">เลือกธีมที่คุณชอบที่สุด</h2>
+                <p class="text-sm text-slate-500">แตะเลือกธีม 1 ธีม เลือกแผนก แล้วกดส่งโหวต</p>
+            </div>
+
+            <div id="themes-grid" class="grid grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+            <form id="vote-form" onsubmit="handleVoteSubmit(event)" novalidate
+                class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-5 max-w-3xl mx-auto scroll-mt-24">
+                <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                    <span class="w-2.5 h-6 rounded-full bg-yec-orange"></span>
+                    <span>ข้อมูลผู้โหวต</span>
+                </h3>
+
+                <div id="selected-theme-banner" class="hidden p-3.5 rounded-2xl bg-orange-50 border border-orange-200 flex items-center gap-2 text-sm">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-yec-orange shrink-0"></i>
+                    <span class="text-slate-600">ธีมที่คุณเลือก:</span>
+                    <span id="selected-theme-text" class="font-extrabold text-yec-orange"></span>
+                </div>
+
+                <div id="custom-theme-input-wrapper" class="hidden">
+                    <label for="custom-theme-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        ชื่อธีมที่คุณอยากเสนอ <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="custom-theme-name" maxlength="100" placeholder="เช่น ธีมย้อนยุค 90s, ธีมฮาวาย, ธีมเกาหลี"
+                        class="w-full px-4 py-3 rounded-xl border-2 border-orange-200 focus:border-yec-orange focus:outline-none transition-colors font-medium">
+                </div>
+
+                <div>
+                    <label for="voter-dept" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        แผนก (Department) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i data-lucide="building-2" class="w-4 h-4"></i>
+                        </span>
+                        <select id="voter-dept" required
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none transition-colors bg-white font-medium text-slate-800"></select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="voter-suggestion" class="block text-sm font-semibold text-slate-700 mb-1.5">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label>
+                    <textarea id="voter-suggestion" rows="3" maxlength="500" placeholder="อยากให้มีกิจกรรม เกม หรือของรางวัลอะไรในงานบ้าง?"
+                        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none transition-colors text-sm"></textarea>
+                </div>
+
+                <button type="submit" id="submit-vote-btn"
+                    class="w-full py-3.5 rounded-2xl bg-yec-orange hover:bg-yec-dark text-white font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-wait">
+                    <i data-lucide="send" class="w-5 h-5"></i><span>ส่งโหวต</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- PUBLIC: ALREADY VOTED (เมื่อเปิดจำกัด 1 เครื่อง 1 โหวต) -->
+        <section id="section-voted" class="hidden">
+            <div class="max-w-lg mx-auto bg-white rounded-3xl p-8 shadow-xl border-2 border-orange-100 text-center space-y-3 fade-in">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                    <i data-lucide="check-check" class="w-8 h-8"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-800">ขอบคุณที่ร่วมโหวต!</h2>
+                <p class="text-sm text-slate-500">เครื่องนี้โหวตไปแล้ว <span id="voted-theme-text" class="font-bold text-yec-orange"></span></p>
+                <p class="text-xs text-slate-400">ผลโหวตจะประกาศที่หน้านี้เมื่อเจ้าหน้าที่ปิดการโหวต</p>
+            </div>
+        </section>
+
+        <!-- PUBLIC: RESULTS (เมื่อเจ้าหน้าที่กดปิดโหวต) -->
+        <section id="section-results" class="hidden space-y-6"></section>
+
+        <!-- ========================================================= -->
+        <!-- ADMIN: REPORT                                              -->
+        <!-- ========================================================= -->
+        <section id="section-report" class="hidden space-y-6">
+
+            <!-- Archive view notice -->
+            <div id="archive-notice" class="hidden rounded-2xl p-4 border-2 border-sky-200 bg-sky-50 text-sky-900 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5"><i data-lucide="archive" class="w-5 h-5 shrink-0"></i>
+                    <span>กำลังดูข้อมูลในคลัง <b id="archive-notice-name"></b> (อ่านอย่างเดียว)</span></div>
+                <button onclick="changeReportSource('')" class="px-4 py-2 rounded-xl bg-white border border-sky-300 font-bold text-xs">กลับไปดูข้อมูลปัจจุบัน</button>
+            </div>
+
+            <!-- Vote Control -->
+            <div id="vote-control" class="rounded-3xl p-5 sm:p-6 border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">รีพอตสรุปผลโหวต <span data-cfg="year">2570</span></h2>
+                    <p class="text-xs text-slate-500">สำหรับเจ้าหน้าที่ — ส่งออกเป็นรูปภาพ, Excel หรือ PDF ได้</p>
+                    <div class="mt-2 flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4 text-slate-400"></i>
+                        <select id="report-source" onchange="changeReportSource(this.value)"
+                            class="text-xs px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold focus:border-yec-orange focus:outline-none"></select>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="syncFromGoogleSheet()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>ดึงข้อมูลล่าสุด</span>
+                    </button>
+                    <button onclick="exportReportAsImage()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-yec-orange text-slate-700 font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i><span>PNG</span>
+                    </button>
+                    <button onclick="exportReportAsExcel()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-yec-orange text-slate-700 font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i><span>Excel</span>
+                    </button>
+                    <button onclick="exportReportAsPDF()" class="px-3.5 py-2 rounded-xl bg-yec-orange hover:bg-yec-dark text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="report-export-area" class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="" data-yec-logo alt="YEC" class="h-12 w-auto select-none" draggable="false">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">สรุปผลโหวตธีม<span data-cfg="event">งานเลี้ยงปีใหม่</span> <span data-cfg="year">2570</span></h3>
+                            <p id="report-generated-date" class="text-xs text-slate-400"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span data-beta class="hidden px-2 py-0.5 rounded-md border border-yec-orange bg-orange-50 text-yec-orange text-[10px] font-extrabold tracking-wider">BETA</span>
+                        <span id="report-storage-badge" class="text-xs font-bold text-emerald-600"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-orange-50 border border-orange-100">
+                        <div class="text-xs font-semibold text-slate-500">จำนวนผู้ร่วมโหวตทั้งหมด</div>
+                        <div id="report-total-votes" class="text-3xl font-extrabold text-yec-orange mt-1">0 คน</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-100">
+                        <div class="text-xs font-semibold text-slate-500">🏆 ธีมที่ได้คะแนนสูงสุด</div>
+                        <div id="report-leading-theme" class="text-2xl font-extrabold text-slate-800 mt-1">-</div>
+                        <div id="report-leading-percent" class="text-sm font-semibold text-amber-700">0%</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+                            <tr>
+                                <th class="py-3 px-4 font-bold">อันดับ</th>
+                                <th class="py-3 px-4 font-bold">ธีม</th>
+                                <th class="py-3 px-4 font-bold hidden sm:table-cell">รายละเอียด</th>
+                                <th class="py-3 px-4 font-bold text-right">คะแนน</th>
+                                <th class="py-3 px-4 font-bold text-right">%</th>
+                                <th class="py-3 px-4 font-bold hidden md:table-cell w-1/4">สัดส่วน</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-200">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-6 rounded-full bg-amber-400"></span>
+                        <span>ธีมใหม่ที่พนักงานเสนอแนะเพิ่มเติม</span>
+                    </h4>
+                    <div id="custom-themes-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-slate-50/70 p-5 rounded-2xl border border-slate-200/70">
+                        <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-6 rounded-full bg-yec-orange"></span>
+                            <span>กราฟเปรียบเทียบคะแนนโหวตแต่ละธีม</span>
+                        </h4>
+                        <div class="relative h-72 w-full"><canvas id="barChart"></canvas></div>
+                    </div>
+                    <div class="lg:col-span-5 bg-slate-50/70 p-5 rounded-2xl border border-slate-200/70">
+                        <h4 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-2.5 h-6 rounded-full bg-yec-light"></span>
+                            <span>สัดส่วนเปอร์เซ็นต์ (%)</span>
+                        </h4>
+                        <div class="relative h-72 w-full flex items-center justify-center"><canvas id="doughnutChart"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50/50 p-5 rounded-2xl border border-orange-100">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span class="w-2.5 h-6 rounded-full bg-emerald-500"></span>
+                        <span>สรุปจำนวนผู้ร่วมโหวตแยกตามแผนก (Department Breakdown)</span>
+                    </h4>
+                    <div id="dept-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+                </div>
+
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                        <h4 class="font-bold text-slate-800 flex items-center gap-2 text-lg">
+                            <span>📋 รายการโหวตและข้อเสนอแนะเพิ่มเติม</span>
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <select id="report-dept-filter" onchange="updateAllStatsAndCharts()"
+                                class="text-xs px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-medium focus:border-yec-orange focus:outline-none"></select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 max-h-96">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                                <tr>
+                                    <th class="py-3 px-4 font-bold">#</th>
+                                    <th class="py-3 px-4 font-bold">เวลาที่โหวต</th>
+                                    <th class="py-3 px-4 font-bold">แผนก (Department)</th>
+                                    <th class="py-3 px-4 font-bold">ธีมที่เลือก / เสนอแนะ</th>
+                                    <th class="py-3 px-4 font-bold">ข้อคิดเห็นเพิ่มเติม</th>
+                                </tr>
+                            </thead>
+                            <tbody id="voters-table-body" class="divide-y divide-slate-100 text-sm bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ADMIN: SETTINGS                                            -->
+        <!-- ========================================================= -->
+        <section id="section-settings" class="hidden max-w-5xl mx-auto space-y-6">
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-6">
+                <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-yec-orange flex items-center justify-center shrink-0">
+                        <i data-lucide="sliders-horizontal" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">ตั้งค่าการโหวต</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">แก้ไขปี ชื่องาน แผนก และธีมสำหรับการโหวตครั้งต่อไปได้ที่นี่</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="cfg-year" class="block text-sm font-semibold text-slate-700 mb-1.5">ปีที่โหวต (พ.ศ.)</label>
+                        <input type="text" id="cfg-year" inputmode="numeric" maxlength="4" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none font-bold text-lg">
+                        <p class="text-[11px] text-slate-400 mt-1">เปลี่ยนปีแล้วระบบจะเก็บผลโหวตในชีตใหม่ (Votes_ปี) และเปิดรับโหวตอัตโนมัติ — ข้อมูลปีเก่ายังอยู่ครบ</p>
+                    </div>
+                    <div>
+                        <label for="cfg-event" class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่องาน</label>
+                        <input type="text" id="cfg-event" maxlength="60" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none font-medium">
+                        <p class="text-[11px] text-slate-400 mt-1">แสดงเป็น "โหวตธีม<b>ชื่องาน</b> ปี" เช่น โหวตธีมงานเลี้ยงปีใหม่ 2570</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border-2 border-amber-300 bg-amber-50/60 cursor-pointer hover:border-amber-400">
+                        <input type="checkbox" id="cfg-beta" class="mt-1 w-4 h-4 accent-orange-500">
+                        <span>
+                            <span class="block text-sm font-bold text-slate-800">โหมด Beta (ทดลองใช้)</span>
+                            <span class="block text-xs text-slate-500">แสดงป้าย BETA และแถบแจ้งเตือน — เอาออกเมื่อใช้งานจริง</span>
+                        </span>
+                    </label>
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-orange-200">
+                        <input type="checkbox" id="cfg-one-per-device" class="mt-1 w-4 h-4 accent-orange-500">
+                        <span>
+                            <span class="block text-sm font-bold text-slate-800">1 เครื่อง โหวตได้ 1 ครั้ง</span>
+                            <span class="block text-xs text-slate-500">ปิดไว้ถ้าใช้คอมเครื่องเดียวให้หลายคนโหวต</span>
+                        </span>
+                    </label>
+                    <label class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 cursor-pointer hover:border-orange-200">
+                        <input type="checkbox" id="cfg-allow-suggestion" class="mt-1 w-4 h-4 accent-orange-500">
+                        <span>
+                            <span class="block text-sm font-bold text-slate-800">แสดงการ์ด "เสนอแนะธีมเพิ่มเติม"</span>
+                            <span class="block text-xs text-slate-500">ให้พนักงานพิมพ์เสนอธีมใหม่ได้</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div>
+                    <label for="cfg-departments" class="block text-sm font-semibold text-slate-700 mb-1.5">รายชื่อแผนก (1 บรรทัด = 1 แผนก)</label>
+                    <textarea id="cfg-departments" rows="6" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none text-sm font-mono"></textarea>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4 text-yec-orange"></i>
+                            <span>ธีมที่ให้โหวต</span>
+                            <span id="cfg-theme-count" class="text-xs font-semibold text-slate-400"></span>
+                        </div>
+                        <button type="button" onclick="addThemeRow()" class="px-3.5 py-2 rounded-xl bg-orange-100 hover:bg-orange-200 text-yec-dark font-bold text-xs flex items-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i><span>เพิ่มธีม</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400">รูปแนะนำแนวตั้ง 9:16 (เช่น 1080×1920) ระบบจะย่อและครอปให้อัตโนมัติ — อัปโหลดรูปแล้วบันทึกทันที ส่วนข้อความต้องกด "บันทึกการตั้งค่า"</p>
+                    <div id="cfg-themes-list" class="space-y-3"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 sm:justify-end border-t border-slate-100 pt-5">
+                    <button type="button" onclick="loadSettingsForm()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">ยกเลิกการแก้ไข</button>
+                    <button type="button" id="cfg-save-btn" onclick="saveSettings()" class="px-6 py-3 rounded-xl bg-yec-orange hover:bg-yec-dark text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
+                        <i data-lucide="save" class="w-4 h-4"></i><span>บันทึกการตั้งค่า</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DATA MANAGEMENT -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-5">
+                <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="archive" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">จัดการข้อมูลโหวต</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">เก็บผลโหวตเข้าคลังหรือรีเซ็ต เพื่อเริ่มนับใหม่ — ผลโหวตปัจจุบัน <b id="dm-current-count" class="text-yec-orange">-</b> รายการ</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl border-2 border-sky-200 bg-sky-50/70 flex flex-col gap-3">
+                        <div class="font-extrabold text-sky-900 flex items-center gap-2"><i data-lucide="archive-restore" class="w-5 h-5"></i>เก็บเข้าคลัง & เริ่มนับใหม่ <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-600 text-white">แนะนำ</span></div>
+                        <p class="text-xs text-sky-900/80 leading-relaxed flex-1">ย้ายผลโหวตปัจจุบันไปเก็บเป็นชีตคลัง <b>(ข้อมูลไม่หาย ดูย้อนหลังได้)</b> แล้วเริ่มนับ 0 ใหม่ ระบบเปิดรับโหวต และทุกเครื่องโหวตได้อีกครั้ง</p>
+                        <button type="button" onclick="handleArchive()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="archive" class="w-4 h-4"></i><span>เก็บเข้าคลัง & เริ่มใหม่</span></button>
+                    </div>
+                    <div class="p-5 rounded-2xl border-2 border-rose-200 bg-rose-50/70 flex flex-col gap-3">
+                        <div class="font-extrabold text-rose-900 flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-5 h-5"></i>รีเซ็ตข้อมูล (ลบถาวร)</div>
+                        <p class="text-xs text-rose-900/80 leading-relaxed flex-1">ลบผลโหวตปัจจุบันทิ้งทั้งหมด <b>กู้คืนไม่ได้</b> เหมาะสำหรับล้างข้อมูลทดสอบก่อนเปิดใช้งานจริง ระบบเปิดรับโหวตและทุกเครื่องโหวตได้อีกครั้ง</p>
+                        <button type="button" onclick="handleReset()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i><span>รีเซ็ตข้อมูลโหวต</span></button>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-yec-orange"></i>ข้อมูลที่เก็บไว้ใน Google Sheet</div>
+                    <div id="data-sheets-list" class="rounded-2xl border-2 border-slate-200 divide-y divide-slate-100 overflow-hidden"></div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-5">
+                <div id="sheet-status-banner" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="sheet-status-ping" class="w-3 h-3 rounded-full bg-emerald-500 animate-ping shrink-0"></span>
+                        <div>
+                            <div id="sheet-status-title" class="text-sm font-bold text-emerald-900">สถานะ: เชื่อมต่อ Google Sheet ผ่าน Apps Script</div>
+                            <div id="sheet-status-desc" class="text-xs text-emerald-700">ผลโหวตบันทึกลง Google Sheet ทันทีที่กดส่ง</div>
+                        </div>
+                    </div>
+                    <button onclick="syncFromGoogleSheet()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>ทดสอบซิงค์ข้อมูล</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-semibold text-slate-500">จำนวนผลโหวตปีนี้</div>
+                        <div id="settings-row-count" class="text-2xl font-extrabold text-yec-orange mt-1">-</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-semibold text-slate-500">ไฟล์ Google Sheet ที่ใช้เก็บข้อมูล</div>
+                        <a id="settings-sheet-link" href="#" target="_blank" rel="noopener" class="text-sm font-bold text-emerald-700 hover:underline break-all mt-1 inline-block">-</a>
+                    </div>
+                </div>
+
+                <form onsubmit="handleChangePassword(event)" class="p-5 rounded-2xl border-2 border-slate-200 space-y-3">
+                    <div class="font-bold text-slate-800 flex items-center gap-2">
+                        <i data-lucide="key-round" class="w-4 h-4 text-yec-orange"></i>
+                        <span>เปลี่ยนรหัสผ่านเจ้าหน้าที่</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="password" id="pw-old" placeholder="รหัสผ่านปัจจุบัน" autocomplete="current-password" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none text-sm">
+                        <input type="password" id="pw-new" placeholder="รหัสผ่านใหม่ (4 ตัวขึ้นไป)" autocomplete="new-password" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none text-sm">
+                        <input type="password" id="pw-confirm" placeholder="ยืนยันรหัสผ่านใหม่" autocomplete="new-password" class="px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none text-sm">
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-sm">บันทึกรหัสผ่านใหม่</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-orange-100 py-6 mt-12">
+        <div id="footer-inner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+            <div class="flex items-center gap-2 font-semibold text-slate-700">
+                <span class="w-3 h-3 rounded-full bg-yec-orange"></span>
+                <span>บริษัท ยามาโตะ อีสเทิร์น จำกัด (YEC YAMATO EASTERN)</span>
+                <span class="text-[10px] font-semibold text-slate-400">v1.1</span>
+            </div>
+            <button onclick="showDevicePicker()" class="flex items-center gap-1.5 text-slate-500 hover:text-yec-orange">
+                <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                <span id="device-mode-label">เปลี่ยนรูปแบบการแสดงผล</span>
+            </button>
+        </div>
+    </footer>
+
+    <script src="images.js"></script>
+
+    <script>
+        // =========================================================
+        // CONSTANTS & STATE
+        // =========================================================
+        const BUILTIN_IMAGES = window.YEC_THEME_IMAGES || {};
+        if (window.YEC_LOGO) document.querySelectorAll('[data-yec-logo]').forEach(img => img.src = window.YEC_LOGO);
+
+        const SUGGEST_ID = 'other-suggestion';
+        const IDEA_SVG = `<svg viewBox="0 0 320 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="bg-idea" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFF7ED"/>
+                            <stop offset="100%" stop-color="#FFEDD5"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="180" fill="url(#bg-idea)"/>
+                    <!-- Glowing Lightbulb -->
+                    <g transform="translate(125, 22)">
+                        <circle cx="35" cy="45" r="38" fill="#FDBA74" opacity="0.35"/>
+                        <path d="M35 15 C16 15, 5 30, 10 48 C13 58, 22 65, 23 76 L47 76 C48 65, 57 58, 60 48 C65 30, 54 15, 35 15 Z" fill="#FACC15" stroke="#EA580C" stroke-width="2.5"/>
+                        <rect x="24" y="78" width="22" height="8" rx="3" fill="#64748B"/>
+                        <rect x="27" y="88" width="16" height="6" rx="3" fill="#475569"/>
+                        <!-- Rays -->
+                        <line x1="35" y1="2" x2="35" y2="9" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="68" y1="22" x2="62" y2="27" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="2" y1="22" x2="8" y2="27" stroke="#F37021" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <text x="160" y="145" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="700" font-size="13" fill="#C2410C">+ เสนอไอเดียธีมใหม่ของคุณ</text>
+                </svg>`;
+
+        // ค่าเริ่มต้นสำหรับเปิดไฟล์ทดสอบในเครื่อง (ของจริงอยู่ใน Code.gs)
+        const LOCAL_DEFAULT_CONFIG = {
+            year: '2570', eventName: 'งานเลี้ยงปีใหม่', status: 'open', closedAt: '', betaMode: false, roundId: 'r1', onePerDevice: true, allowSuggestion: true,
+            departments: ['Top Management', 'Safety', 'Finance', 'Administration', 'Marketing & Plant Administration',
+                'Logistics', 'Press', 'Quality', 'Tooling', 'System Development'],
+            themes: [
+                { id: 'dream-career', title: 'ธีมอาชีพในฝัน', subtitle: 'Dream Career Party', tag: 'สุดสร้างสรรค์', accentColor: '#0284C7', description: 'แต่งตัวเป็นอาชีพที่เคยฝันอยากเป็น นักบิน แพทย์ เชฟ วิศวกร นักดับเพลิง ครู หรือโปรแกรมเมอร์' },
+                { id: 'fertilizer-sack', title: 'ธีมเสื้อปุ๋ย', subtitle: 'Fertilizer Shirt Fun', tag: 'สายฮา & ประหยัด', accentColor: '#059669', description: 'งัดเสื้อปุ๋ยตัวเก่งออกมาใส่ เสื้อแจกที่ใครๆ ก็มี ใส่สบาย ประหยัด แถมฮาทั้งงาน' },
+                { id: 'ramwong', title: 'ธีมรำวง', subtitle: 'Thai Retro Ramwong', tag: 'สนุกย้อนยุค', accentColor: '#DB2777', description: 'เสื้อลายดอก ผ้าขาวม้าคาดเอว กระโปรงระบาย ออกสเต็ปรำวงย้อนยุคสุดมันส์ทั้งคืน' },
+                { id: 'sporty', title: 'ธีมกีฬา', subtitle: 'Sports Day', tag: 'คล่องตัวสุดพลัง', accentColor: '#2563EB', description: 'ชุดกีฬา เสื้อทีม ผ้าคาดข้อมือ พร้อมลุยเกมและกิจกรรมบนเวทีแบบเต็มพลัง' },
+                { id: 'temple-fair', title: 'ธีมงานวัด', subtitle: 'Temple Fair Carnival', tag: 'สีสันจัดเต็ม', accentColor: '#7C3AED', description: 'เสื้อลายดอก ผ้าขาวม้า สายไหม ตักปลาทอง ชิงช้าสวรรค์ ไฟวิบวับแบบงานวัด' },
+                { id: 'cowboy', title: 'ธีมคาวบอย', subtitle: 'Wild West Cowboy Night', tag: 'เท่สุดมันส์', accentColor: '#92400E', description: 'หมวกคาวบอย เสื้อลายสก็อต เสื้อกั๊กพู่ ผ้าพันคอแดง ยีนส์ เข็มขัดหัวดาว' }
+            ]
+        };
+
+        // true เมื่อเปิดผ่าน Apps Script Web App / false เมื่อเปิดไฟล์ทดสอบในเครื่อง
+        // วิธีเชื่อมต่อ Code.gs:
+        //  - เปิดผ่านลิงก์ Apps Script (/exec)  → google.script.run
+        //  - เปิดผ่าน GitHub Pages (https)      → fetch ไปที่ API_URL (ไม่ต้องล็อกอิน Google จึงไม่ติดปัญหาหลายบัญชี /u/2/)
+        //  - เปิดไฟล์ในเครื่อง (file:)          → โหมดทดสอบ จำลองข้อมูล
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxLJCAMbLU05ZJmLoCgqIrMg2Ni271J6mlrEvd3f2pB2btDpJviiDyH_062OOc842izWQ/exec';
+        const HAS_GSR = typeof google !== 'undefined' && !!(google.script && google.script.run);
+        const USE_SHEET = HAS_GSR || /^https?:$/.test(location.protocol);
+        const KEY_ADMIN_TOKEN = 'yec_vote_admin_token';
+        const KEY_DEVICE_ID = 'yec_vote_device_id';
+
+        let APP = null;                 // config ปัจจุบัน
+        let THEMES_DATA = [];           // ธีมที่ใช้แสดงผล (+ การ์ดเสนอแนะ)
+        let DEPARTMENTS_LIST = [];
+        let customImages = {};          // รูปที่อัปโหลดเอง { themeId: dataUrl }
+        let publicResults = null;       // ผลสรุปแบบไม่มีข้อมูลรายบุคคล (เมื่อปิดโหวต)
+        let votesList = [];             // ข้อมูลรายการโหวต (เฉพาะเจ้าหน้าที่)
+        let selectedThemeId = null;
+        let isSubmitting = false;
+        let deviceMode = 'desktop';
+        let deviceChosen = false;
+        let adminToken = safeGet(sessionStorage, KEY_ADMIN_TOKEN);
+        let currentTab = 'vote';
+        let editThemes = [];
+        let viewingSheet = '';          // '' = ข้อมูลปัจจุบัน, หรือชื่อชีตในคลัง
+        let dataSheets = [];            // รายการชีตข้อมูลโหวตทั้งหมด
+        let STAT_THEMES = [];           // ธีมที่ใช้คำนวณในรีพอต (รวมธีมเก่าที่ไม่มีในรายการแล้ว)
+        let resultsConfettiShown = false;
+        let barChartInstance = null;
+        let doughnutChartInstance = null;
+
+        function safeGet(store, key) { try { return store.getItem(key); } catch (e) { return null; } }
+        function safeSet(store, key, val) { try { store.setItem(key, val); } catch (e) { /* ignore */ } }
+        function safeRemove(store, key) { try { store.removeItem(key); } catch (e) { /* ignore */ } }
+        function refreshIcons() { if (typeof lucide !== 'undefined') lucide.createIcons(); }
+        function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+        function getDeviceId() {
+            let id = safeGet(localStorage, KEY_DEVICE_ID);
+            if (!id) {
+                id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+                safeSet(localStorage, KEY_DEVICE_ID, id);
+            }
+            return id;
+        }
+        function votedKey() { return 'yec_vote_done_' + (APP ? APP.year + '_' + (APP.roundId || '') : ''); }
+        function hasVotedOnDevice() { return !!safeGet(localStorage, votedKey()); }
+
+        // =========================================================
+        // API: เรียก Code.gs ผ่าน google.script.run (หรือจำลองเมื่อเปิดไฟล์ในเครื่อง)
+        // =========================================================
+        async function api(fnName, ...args) {
+            if (!USE_SHEET) return LOCAL_API[fnName](...args);
+            if (!HAS_GSR) {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // simple request: ไม่ติด CORS preflight
+                    body: JSON.stringify({ fn: fnName, args }),
+                    credentials: 'omit'
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            }
+            return new Promise((resolve, reject) => {
+                google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args);
+            });
+        }
+
+        const LOCAL_API = (() => {
+            const cfgKey = 'yec_vote_local_cfg', sheetsKey = 'yec_vote_local_sheets';
+            const images = {};
+            const getCfg = () => { try { return Object.assign(clone(LOCAL_DEFAULT_CONFIG), JSON.parse(localStorage.getItem(cfgKey)) || {}); } catch (e) { return clone(LOCAL_DEFAULT_CONFIG); } };
+            const setCfg = c => safeSet(localStorage, cfgKey, JSON.stringify(c));
+            const getSheets = () => { try { return JSON.parse(localStorage.getItem(sheetsKey)) || {}; } catch (e) { return {}; } };
+            const setSheets = o => safeSet(localStorage, sheetsKey, JSON.stringify(o));
+            const cur = c => 'Votes_' + c.year;
+            const getVotesOf = c => getSheets()[cur(c)] || [];
+            const setVotesOf = (c, list) => { const all = getSheets(); all[cur(c)] = list; setSheets(all); };
+            const list = c => { const all = getSheets(); if (!all[cur(c)]) all[cur(c)] = []; return Object.keys(all).map(n => ({ name: n, rows: all[n].length, current: n === cur(c) })).sort((a, b) => a.current ? -1 : b.current ? 1 : (a.name < b.name ? 1 : -1)); };
+            const results = c => { const counts = {}; getVotesOf(c).forEach(v => counts[v.themeId] = (counts[v.themeId] || 0) + 1); return { total: getVotesOf(c).length, counts, closedAt: c.closedAt }; };
+            const newRound = c => { c.status = 'open'; c.closedAt = ''; c.roundId = 'r' + Date.now().toString(36); };
+            return {
+                getAppData: () => { const c = getCfg(); return { status: 'success', config: c, customImages: images, results: c.status === 'closed' ? results(c) : null }; },
+                submitVote: d => {
+                    const c = getCfg();
+                    if (c.status !== 'open') return { status: 'closed' };
+                    const votes = getVotesOf(c);
+                    if (c.onePerDevice && votes.some(v => v.deviceId === d.deviceId)) return { status: 'duplicate' };
+                    const t = c.themes.find(x => x.id === d.themeId);
+                    votes.push({ ...d, themeName: t ? t.title : 'เสนอแนะธีมเพิ่มเติม' });
+                    setVotesOf(c, votes);
+                    return { status: 'success' };
+                },
+                adminLogin: pw => pw === '11111' ? { status: 'success', token: 'local' } : { status: 'invalid' },
+                adminLogout: () => ({ status: 'success' }),
+                changeAdminPassword: () => ({ status: 'error', message: 'โหมดทดสอบในเครื่อง เปลี่ยนรหัสผ่านไม่ได้' }),
+                getVotes: (t, sheet) => {
+                    const c = getCfg(); const all = getSheets(); const name = sheet || cur(c);
+                    return { status: 'success', config: c, votes: all[name] || [], viewing: name, dataSheets: list(c), sheetUrl: '#', sheetName: 'Local test / ' + cur(c) };
+                },
+                setVoteStatus: (t, s) => { const c = getCfg(); c.status = s; c.closedAt = s === 'closed' ? new Date().toLocaleString('th-TH') : ''; setCfg(c); return { status: 'success', config: c, results: s === 'closed' ? results(c) : null }; },
+                saveAppConfig: (t, input) => {
+                    const c = getCfg(); const yearChanged = input.year !== c.year;
+                    Object.assign(c, input); if (yearChanged) newRound(c);
+                    setCfg(c); return { status: 'success', config: c, yearChanged };
+                },
+                archiveVotes: () => {
+                    const c = getCfg(); const all = getSheets(); const v = all[cur(c)] || [];
+                    if (!v.length) return { status: 'error', message: 'ยังไม่มีผลโหวตให้เก็บเข้าคลัง' };
+                    const name = 'Archive_' + c.year + '_' + new Date().toISOString().slice(0, 16).replace('T', '_').replace(':', '');
+                    all[name] = v; all[cur(c)] = []; setSheets(all); newRound(c); setCfg(c);
+                    return { status: 'success', config: c, archivedAs: name, count: v.length, dataSheets: list(c) };
+                },
+                resetVotes: (t, y) => {
+                    const c = getCfg(); if (String(y) !== c.year) return { status: 'error', message: 'พิมพ์ปีไม่ถูกต้อง ยกเลิกการรีเซ็ต' };
+                    const n = getVotesOf(c).length; setVotesOf(c, []); newRound(c); setCfg(c);
+                    return { status: 'success', config: c, deleted: n, dataSheets: list(c) };
+                },
+                deleteArchive: (t, name) => { const c = getCfg(); if (name === cur(c)) return { status: 'error', message: 'ลบชีตนี้ไม่ได้' }; const all = getSheets(); delete all[name]; setSheets(all); return { status: 'success', dataSheets: list(c) }; },
+                uploadThemeImage: (t, id, url) => { images[id] = url; return { status: 'success' }; },
+                removeThemeImage: (t, id) => { delete images[id]; return { status: 'success' }; }
+            };
+        })();
+
+        // =========================================================
+        // CONFIG → UI
+        // =========================================================
+        function themeImage(id) { return customImages[id] || BUILTIN_IMAGES[id] || null; }
+
+        function applyConfig(cfg) {
+            APP = cfg;
+            DEPARTMENTS_LIST = cfg.departments.slice();
+            THEMES_DATA = cfg.themes.map(t => ({ ...t }));
+            if (cfg.allowSuggestion) {
+                THEMES_DATA.push({
+                    id: SUGGEST_ID, title: 'เสนอแนะธีมเพิ่มเติม', subtitle: 'Suggest Your Own Idea', tag: 'ไอเดียใหม่จากคุณ', accentColor: '#F37021',
+                    description: `มีไอเดียธีมเจ๋งๆ นอกเหนือจาก ${cfg.themes.length} ธีมนี้? เลือกการ์ดนี้แล้วพิมพ์ชื่อธีมที่อยากเสนอได้เลย!`
+                });
+            }
+            document.querySelectorAll('[data-cfg="year"]').forEach(el => el.textContent = cfg.year);
+            document.querySelectorAll('[data-cfg="event"]').forEach(el => el.textContent = cfg.eventName);
+            document.title = `YEC โหวตธีม${cfg.eventName} ${cfg.year}` + (cfg.betaMode ? ' (Beta)' : '');
+            document.querySelectorAll('[data-beta]').forEach(el => el.classList.toggle('hidden', !cfg.betaMode));
+            document.getElementById('beta-banner').classList.toggle('hidden', !cfg.betaMode);
+
+            const deptSel = document.getElementById('voter-dept');
+            const keep = deptSel.value;
+            deptSel.innerHTML = `<option value="" disabled ${keep ? '' : 'selected'}>— เลือก Department —</option>` +
+                DEPARTMENTS_LIST.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+            if (keep && DEPARTMENTS_LIST.includes(keep)) deptSel.value = keep;
+
+            const filter = document.getElementById('report-dept-filter');
+            const keepF = filter.value || 'ALL';
+            filter.innerHTML = `<option value="ALL">แสดงทุกแผนก (All Departments)</option>` +
+                DEPARTMENTS_LIST.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+            filter.value = (keepF === 'ALL' || DEPARTMENTS_LIST.includes(keepF)) ? keepF : 'ALL';
+
+            if (selectedThemeId && !THEMES_DATA.some(t => t.id === selectedThemeId)) clearSelection();
+            renderThemeCards();
+        }
+
+        async function loadAppData() {
+            try {
+                const res = await api('getAppData');
+                if (!res || res.status !== 'success') throw new Error((res && res.message) || 'โหลดข้อมูลไม่สำเร็จ');
+                customImages = res.customImages || {};
+                publicResults = res.results || null;
+                applyConfig(res.config);
+                if (currentTab === 'vote') showPublicView();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('section-loading').innerHTML = `
+                    <i data-lucide="wifi-off" class="w-10 h-10 text-rose-500"></i>
+                    <span class="text-sm text-slate-600">โหลดข้อมูลไม่สำเร็จ: ${escapeHtml(err && err.message ? err.message : err)}</span>
+                    <button onclick="location.reload()" class="px-4 py-2 rounded-xl bg-yec-orange text-white font-bold text-sm">ลองใหม่</button>`;
+                refreshIcons();
+            }
+        }
+
+        // =========================================================
+        // INIT
+        // =========================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSheetStatusUI();
+            const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+            document.getElementById(isTouch ? 'pick-mobile' : 'pick-desktop').classList.add('border-yec-orange', 'bg-orange-50');
+            document.getElementById('device-hint').textContent = 'ระบบแนะนำ: ' + (isTouch ? 'มือถือ' : 'คอมพิวเตอร์');
+            refreshIcons();
+            loadAppData();
+            if (adminToken) enterAdminMode(false);
+        });
+
+        // =========================================================
+        // DEVICE MODE (คอม / มือถือ)
+        // =========================================================
+        function showDevicePicker() { document.getElementById('device-picker').classList.remove('hidden'); }
+
+        function chooseDevice(mode) {
+            deviceChosen = true;
+            applyDeviceMode(mode);
+            document.getElementById('device-picker').classList.add('hidden');
+            if (currentTab === 'vote' && APP) showPublicView();
+        }
+
+        function applyDeviceMode(mode) {
+            deviceMode = mode === 'mobile' ? 'mobile' : 'desktop';
+            const mobile = deviceMode === 'mobile';
+            const wrap = mobile ? 'max-w-md mx-auto px-3' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+            document.getElementById('header-inner').className = wrap + ' py-3';
+            document.getElementById('footer-inner').className = wrap + ' flex flex-col items-center justify-between gap-3 text-xs text-slate-500' + (mobile ? '' : ' sm:flex-row sm:text-sm');
+            // แท็บเจ้าหน้าที่ใช้หน้ากว้างเสมอ ส่วนหน้าสาธารณะปรับตามอุปกรณ์
+            document.getElementById('app-main').className = (currentTab === 'vote' ? wrap : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8') + (mobile ? ' py-5' : ' py-8');
+            document.getElementById('themes-grid').className = mobile ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-3 xl:grid-cols-4 gap-5';
+            document.getElementById('vote-heading').className = mobile ? 'text-xl font-extrabold text-slate-800' : 'text-3xl font-extrabold text-slate-800';
+            document.getElementById('device-mode-label').textContent = mobile ? 'โหมดมือถือ · เปลี่ยนเป็นคอมพิวเตอร์' : 'โหมดคอมพิวเตอร์ · เปลี่ยนเป็นมือถือ';
+            renderThemeCards();
+            if (APP && APP.status === 'closed' && currentTab === 'vote') renderResults();
+        }
+
+        // =========================================================
+        // VIEWS & TABS
+        // =========================================================
+        const SECTIONS = ['loading', 'vote', 'voted', 'results', 'report', 'settings'];
+        function showSection(name) {
+            SECTIONS.forEach(s => document.getElementById('section-' + s).classList.toggle('hidden', s !== name));
+            refreshIcons();
+        }
+
+        // หน้าที่คนทั่วไปเห็น: โหวต / โหวตแล้ว / ประกาศผล
+        function showPublicView() {
+            if (!APP) { showSection('loading'); return; }
+            if (APP.status === 'closed') {
+                renderResults();
+                showSection('results');
+                if (deviceChosen && !resultsConfettiShown && typeof confetti === 'function') {
+                    resultsConfettiShown = true;
+                    confetti({ particleCount: 140, spread: 90, origin: { y: 0.35 }, colors: ['#F37021', '#FF8C42', '#FACC15', '#10B981'] });
+                }
+            } else if (APP.onePerDevice && hasVotedOnDevice()) {
+                document.getElementById('voted-theme-text').textContent = '(' + safeGet(localStorage, votedKey()) + ')';
+                showSection('voted');
+            } else {
+                showSection('vote');
+            }
+        }
+
+        function switchTab(tabName) {
+            if (tabName !== 'vote' && !adminToken) { openAdminEntry(); return; }
+            currentTab = tabName;
+            renderAdminNav();
+            applyDeviceMode(deviceMode);
+            if (tabName === 'vote') showPublicView();
+            if (tabName === 'report') {
+                showSection('report');
+                renderVoteControl();
+                updateAllStatsAndCharts();
+                syncFromGoogleSheet({ silent: true });
+            }
+            if (tabName === 'settings') {
+                showSection('settings');
+                loadSettingsForm();
+                syncFromGoogleSheet({ silent: true });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderAdminNav() {
+            const active = 'px-3.5 py-2 rounded-xl font-semibold text-sm flex items-center gap-1.5 transition-all bg-yec-orange text-white shadow-md';
+            const inactive = 'px-3.5 py-2 rounded-xl font-semibold text-sm flex items-center gap-1.5 transition-all text-slate-700 hover:text-yec-orange hover:bg-white/70';
+            const closed = APP && APP.status === 'closed';
+            const defs = {
+                vote: { icon: closed ? 'trophy' : 'vote', label: closed ? 'หน้าประกาศผล' : 'หน้าโหวต' },
+                report: { icon: 'bar-chart-3', label: 'รีพอตสรุปผล', badge: true },
+                settings: { icon: 'settings', label: 'ตั้งค่า' }
+            };
+            Object.keys(defs).forEach(k => {
+                const btn = document.getElementById(`tab-${k}-btn`);
+                btn.className = k === currentTab ? active : inactive;
+                btn.innerHTML = `<i data-lucide="${defs[k].icon}" class="w-4 h-4"></i><span>${defs[k].label}</span>` +
+                    (defs[k].badge ? `<span id="badge-total-votes" class="ml-0.5 px-2 py-0.5 text-xs rounded-full bg-white text-yec-orange font-bold shadow-sm">${votesList.length}</span>` : '');
+            });
+            refreshIcons();
+        }
+
+        // CONFIRM DIALOG
+        let confirmResolver = null;
+        let confirmRequired = '';
+        function askConfirm(title, text, okLabel, danger, requireText) {
+            confirmRequired = requireText || '';
+            const input = document.getElementById('confirm-input');
+            input.value = '';
+            input.placeholder = requireText ? 'พิมพ์ ' + requireText : '';
+            input.classList.toggle('hidden', !requireText);
+            if (requireText) setTimeout(() => input.focus(), 50);
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-text').innerHTML = text;
+            const ok = document.getElementById('confirm-ok');
+            ok.textContent = okLabel || 'ยืนยัน';
+            ok.className = `px-4 py-2.5 rounded-xl text-white font-bold text-sm ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-yec-orange hover:bg-yec-dark'}`;
+            ok.disabled = !!requireText;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            return new Promise(res => confirmResolver = res);
+        }
+        function checkConfirmInput() {
+            document.getElementById('confirm-ok').disabled = document.getElementById('confirm-input').value.trim() !== confirmRequired;
+        }
+        function resolveConfirm(v) {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (confirmResolver) confirmResolver(v);
+            confirmResolver = null;
+        }
+
+        // =========================================================
+        // ADMIN AUTH
+        // =========================================================
+        function openAdminEntry() {
+            if (adminToken) { switchTab('report'); return; }
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            document.getElementById('admin-password').value = '';
+            setTimeout(() => document.getElementById('admin-password').focus(), 50);
+            refreshIcons();
+        }
+        function closeAdminLogin() { document.getElementById('admin-login-modal').classList.add('hidden'); }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const pw = document.getElementById('admin-password').value;
+            if (!pw) return;
+            const btn = document.getElementById('admin-login-btn');
+            btn.disabled = true;
+            try {
+                const res = await api('adminLogin', pw);
+                if (res && res.status === 'success' && res.token) {
+                    adminToken = res.token;
+                    safeSet(sessionStorage, KEY_ADMIN_TOKEN, adminToken);
+                    closeAdminLogin();
+                    enterAdminMode(true);
+                    showToast('เข้าสู่ระบบเจ้าหน้าที่เรียบร้อย', 'success');
+                } else {
+                    showToast('รหัสผ่านไม่ถูกต้อง', 'error');
+                    document.getElementById('admin-password').select();
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('เข้าสู่ระบบไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function enterAdminMode(goToReport) {
+            document.getElementById('admin-nav').classList.remove('hidden');
+            renderAdminNav();
+            if (goToReport) switchTab('report');
+            else syncFromGoogleSheet({ silent: true });
+        }
+
+        function adminLogout(silent) {
+            if (adminToken) api('adminLogout', adminToken).catch(() => {});
+            adminToken = null;
+            safeRemove(sessionStorage, KEY_ADMIN_TOKEN);
+            votesList = [];
+            document.getElementById('admin-nav').classList.add('hidden');
+            switchTab('vote');
+            if (!silent) showToast('ออกจากระบบเจ้าหน้าที่แล้ว', 'info');
+        }
+
+        function handleSessionExpired() {
+            adminLogout(true);
+            showToast('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่', 'warning');
+            openAdminEntry();
+        }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const oldPw = document.getElementById('pw-old').value;
+            const newPw = document.getElementById('pw-new').value;
+            const confirmPw = document.getElementById('pw-confirm').value;
+            if (newPw.length < 4) { showToast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร', 'error'); return; }
+            if (newPw !== confirmPw) { showToast('ยืนยันรหัสผ่านใหม่ไม่ตรงกัน', 'error'); return; }
+            try {
+                const res = await api('changeAdminPassword', adminToken, oldPw, newPw);
+                if (res.status === 'success') { e.target.reset(); showToast('เปลี่ยนรหัสผ่านเรียบร้อยแล้ว', 'success'); }
+                else if (res.status === 'unauthorized') handleSessionExpired();
+                else showToast(res.message || 'รหัสผ่านปัจจุบันไม่ถูกต้อง', 'error');
+            } catch (err) {
+                showToast('เปลี่ยนรหัสผ่านไม่สำเร็จ', 'error');
+            }
+        }
+
+        // =========================================================
+        // VOTE STATUS: ปิดโหวต & ประกาศผล / เปิดโหวตอีกครั้ง
+        // =========================================================
+        function renderVoteControl() {
+            const el = document.getElementById('vote-control');
+            const archived = !!viewingSheet;
+            document.getElementById('archive-notice').classList.toggle('hidden', !archived);
+            document.getElementById('archive-notice-name').textContent = viewingSheet;
+            if (archived || !APP) { el.className = 'hidden'; el.innerHTML = ''; return; }
+            if (APP.status === 'closed') {
+                el.className = 'rounded-3xl p-5 sm:p-6 border-2 border-emerald-200 bg-emerald-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-6 h-6"></i></div>
+                        <div>
+                            <div class="font-extrabold text-emerald-900">ปิดโหวตแล้ว · กำลังแสดงหน้าประกาศผล</div>
+                            <div class="text-xs text-emerald-700">ทุกคนที่เข้าเว็บจะเห็นผลสรุปโหวต${APP.closedAt ? ' (ปิดเมื่อ ' + escapeHtml(APP.closedAt) + ')' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="switchTab('vote')" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-700 font-bold text-sm flex items-center gap-1.5">
+                            <i data-lucide="eye" class="w-4 h-4"></i><span>ดูหน้าประกาศผล</span></button>
+                        <button onclick="toggleVoteStatus('open')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-sm flex items-center gap-1.5">
+                            <i data-lucide="unlock" class="w-4 h-4"></i><span>ยกเลิกสรุปผล & เปิดโหวตอีกครั้ง</span></button>
+                    </div>`;
+            } else {
+                el.className = 'rounded-3xl p-5 sm:p-6 border-2 border-orange-200 bg-orange-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-yec-orange text-white flex items-center justify-center shrink-0"><i data-lucide="vote" class="w-6 h-6"></i></div>
+                        <div>
+                            <div class="font-extrabold text-slate-800 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>กำลังเปิดรับโหวต</div>
+                            <div class="text-xs text-slate-500">กดปิดโหวตเมื่อครบเวลา ระบบจะหยุดรับโหวตและแสดงธีมที่ชนะให้ทุกคนเห็นทันที</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleVoteStatus('closed')" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+                        <i data-lucide="flag" class="w-4 h-4"></i><span>ปิดโหวต & ประกาศผล</span></button>`;
+            }
+            refreshIcons();
+        }
+
+        async function toggleVoteStatus(status) {
+            const closing = status === 'closed';
+            const ok = await askConfirm(
+                closing ? 'ปิดโหวตและประกาศผล?' : 'เปิดโหวตอีกครั้ง?',
+                closing ? 'ระบบจะ<b>หยุดรับโหวต</b> และทุกคนที่เข้าเว็บจะเห็นหน้าประกาศผลธีมที่ชนะพร้อมจำนวนโหวต<br><span class="text-xs text-slate-400">ยกเลิกภายหลังได้ที่หน้านี้</span>'
+                        : 'ระบบจะ<b>ซ่อนหน้าประกาศผล</b> และกลับมาเปิดรับโหวตตามปกติ (ผลโหวตเดิมยังอยู่ครบ)',
+                closing ? 'ปิดโหวต & ประกาศผล' : 'เปิดโหวตอีกครั้ง', closing);
+            if (!ok) return;
+            try {
+                const res = await api('setVoteStatus', adminToken, status);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                publicResults = res.results || null;
+                resultsConfettiShown = false;
+                applyConfig(res.config);
+                renderVoteControl();
+                renderAdminNav();
+                showToast(closing ? 'ปิดโหวตและประกาศผลเรียบร้อยแล้ว 🏆' : 'เปิดรับโหวตอีกครั้งแล้ว', 'success');
+            } catch (err) {
+                showToast('ทำรายการไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        // =========================================================
+        // PUBLIC RESULTS PAGE
+        // =========================================================
+        function renderResults() {
+            const el = document.getElementById('section-results');
+            const mobile = deviceMode === 'mobile';
+            const counts = (publicResults && publicResults.counts) || {};
+            const total = (publicResults && publicResults.total) || 0;
+            const pct = n => total > 0 ? (n / total * 100).toFixed(1) : '0.0';
+            const ranked = APP.themes.map(t => ({ ...t, count: counts[t.id] || 0 })).sort((a, b) => b.count - a.count);
+            const top = ranked.length ? ranked[0].count : 0;
+            const winners = top > 0 ? ranked.filter(r => r.count === top) : [];
+            const suggestCount = counts[SUGGEST_ID] || 0;
+
+            const poster = (t, cls) => {
+                const img = themeImage(t.id);
+                return img
+                    ? `<img src="${img}" alt="${escapeHtml(t.title)}" class="${cls} object-cover cursor-zoom-in" onclick="openLightbox('${t.id}')">`
+                    : `<div class="${cls} flex items-center justify-center text-center font-extrabold p-2" style="background:${t.accentColor}22;color:${t.accentColor}">${escapeHtml(t.title)}</div>`;
+            };
+
+            const winnerHtml = winners.length ? winners.map(w => `
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-amber-300 overflow-hidden ${mobile ? '' : 'flex'} fade-in">
+                    <div class="${mobile ? 'w-full' : 'w-72 shrink-0'} relative">
+                        ${poster(w, 'w-full poster-frame block')}
+                        <div class="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-amber-400 text-white font-extrabold text-sm shadow-lg flex items-center gap-1.5">
+                            <i data-lucide="crown" class="w-4 h-4"></i>${winners.length > 1 ? 'ชนะร่วม' : 'ธีมที่ชนะ'}</div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-center gap-3">
+                        <span class="self-start text-xs font-bold px-2.5 py-0.5 rounded-full" style="background:${w.accentColor}1A;color:${w.accentColor}">${escapeHtml(w.tag)}</span>
+                        <h3 class="${mobile ? 'text-2xl' : 'text-4xl'} font-extrabold text-slate-800">${escapeHtml(w.title)}</h3>
+                        <p class="text-sm text-slate-500">${escapeHtml(w.subtitle)}</p>
+                        <div class="flex items-end gap-3">
+                            <span class="${mobile ? 'text-5xl' : 'text-6xl'} font-extrabold text-yec-orange leading-none">${w.count}</span>
+                            <span class="text-slate-500 font-semibold pb-1">โหวต · ${pct(w.count)}%</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(w.description)}</p>
+                    </div>
+                </div>`).join('') : `
+                <div class="bg-white rounded-3xl p-10 shadow-xl border-2 border-orange-100 text-center text-slate-500">ยังไม่มีผลโหวต</div>`;
+
+            const rows = ranked.map((t, i) => `
+                <div class="flex items-center gap-3 py-3">
+                    <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold ${t.count === top && top > 0 ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-500'}">${i + 1}</span>
+                    ${poster(t, 'w-10 shrink-0 rounded-lg poster-frame text-[8px]')}
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-800 truncate">${escapeHtml(t.title)}</span>
+                            <span class="text-sm font-extrabold text-slate-700 whitespace-nowrap">${t.count} <span class="text-xs font-semibold text-slate-400">โหวต · ${pct(t.count)}%</span></span>
+                        </div>
+                        <div class="mt-1.5 w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="h-full rounded-full" style="width:${pct(t.count)}%;background:${t.accentColor}"></div>
+                        </div>
+                    </div>
+                </div>`).join('');
+
+            el.innerHTML = `
+                <div class="text-center space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i data-lucide="trophy" class="w-3.5 h-3.5"></i>ประกาศผลโหวต</span>
+                    <h2 class="${mobile ? 'text-xl' : 'text-3xl'} font-extrabold text-slate-800">ธีม${escapeHtml(APP.eventName)} ${escapeHtml(APP.year)}</h2>
+                    <p class="text-sm text-slate-500">ปิดโหวตแล้ว · ผู้ร่วมโหวตทั้งหมด <b class="text-yec-orange">${total}</b> คน${APP.closedAt ? ' · ' + escapeHtml(APP.closedAt) : ''}</p>
+                </div>
+                <div class="space-y-4 ${mobile ? '' : 'max-w-4xl mx-auto'}">${winnerHtml}</div>
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-orange-100 ${mobile ? '' : 'max-w-4xl mx-auto'}">
+                    <h3 class="font-extrabold text-slate-800 mb-1 flex items-center gap-2"><span class="w-2.5 h-6 rounded-full bg-yec-orange"></span>คะแนนโหวตทุกธีม</h3>
+                    <div class="divide-y divide-slate-100">${rows}</div>
+                    ${suggestCount > 0 ? `<div class="mt-3 pt-3 border-t border-slate-100 text-sm text-slate-500 flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>เสนอธีมอื่นเพิ่มเติม <b class="text-slate-700">${suggestCount}</b> โหวต (${pct(suggestCount)}%)</div>` : ''}
+                </div>`;
+            refreshIcons();
+        }
+
+        // =========================================================
+        // THEME CARDS
+        // =========================================================
+        function renderThemeCards() {
+            const grid = document.getElementById('themes-grid');
+            if (!grid || !APP) return;
+            const mobile = deviceMode === 'mobile';
+            grid.innerHTML = THEMES_DATA.map(theme => {
+                const isSelected = selectedThemeId === theme.id;
+                const img = themeImage(theme.id);
+                let art;
+                if (img) art = `<img src="${img}" alt="${escapeHtml(theme.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover select-none" draggable="false">`;
+                else if (theme.id === SUGGEST_ID) art = `<div class="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-orange-50 to-orange-100">${IDEA_SVG}</div>`;
+                else art = `<div class="absolute inset-0 flex items-center justify-center text-center p-4 font-extrabold ${mobile ? 'text-lg' : 'text-2xl'}" style="background:linear-gradient(180deg,${theme.accentColor}14,${theme.accentColor}38);color:${theme.accentColor}">${escapeHtml(theme.title)}</div>`;
+                const zoomBtn = img
+                    ? `<button type="button" onclick="event.stopPropagation(); openLightbox('${theme.id}')" title="ดูภาพใหญ่"
+                          class="absolute bottom-2 right-2 z-10 ${mobile ? 'w-8 h-8' : 'w-9 h-9'} rounded-full bg-white/90 text-slate-700 hover:text-yec-orange shadow flex items-center justify-center">
+                          <i data-lucide="maximize-2" class="w-4 h-4"></i></button>` : '';
+                return `
+                <div onclick="selectTheme('${theme.id}')" id="card-${theme.id}"
+                    class="theme-card bg-white ${mobile ? 'rounded-2xl' : 'rounded-3xl'} overflow-hidden border-2 ${isSelected ? 'selected border-yec-orange' : 'border-orange-100/80'} shadow-md flex flex-col relative group">
+                    <div class="poster-frame relative w-full overflow-hidden bg-slate-100">
+                        ${art}
+                        <div class="absolute top-2 right-2 z-10 ${mobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full flex items-center justify-center transition-all ${isSelected ? 'bg-yec-orange text-white scale-110 shadow-lg' : 'bg-white/90 text-slate-300 group-hover:text-yec-orange shadow'}">
+                            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                        </div>
+                        ${zoomBtn}
+                    </div>
+                    <div class="${mobile ? 'p-2.5 space-y-2' : 'p-4 space-y-3'} flex-grow flex flex-col justify-between">
+                        <div>
+                            ${theme.tag ? `<span class="inline-block ${mobile ? 'text-[10px] px-2' : 'text-[11px] px-2.5'} font-bold py-0.5 rounded-full" style="background:${theme.accentColor}1A;color:${theme.accentColor}">${escapeHtml(theme.tag)}</span>` : ''}
+                            <h3 class="${mobile ? 'text-sm mt-1' : 'text-lg mt-1.5'} font-extrabold text-slate-800 group-hover:text-yec-orange transition-colors leading-snug">${escapeHtml(theme.title)}</h3>
+                            ${mobile ? '' : `<p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">${escapeHtml(theme.description)}</p>`}
+                        </div>
+                        <button type="button" class="w-full ${mobile ? 'py-2 text-xs' : 'py-2.5 text-sm'} rounded-xl font-bold transition-all flex items-center justify-center gap-1.5 ${isSelected ? 'bg-yec-orange text-white shadow-md' : 'bg-orange-50 text-yec-orange group-hover:bg-yec-orange group-hover:text-white'}">
+                            <i data-lucide="${isSelected ? 'check-circle-2' : 'mouse-pointer-click'}" class="w-4 h-4"></i>
+                            <span>${isSelected ? 'เลือกแล้ว' : 'เลือกธีมนี้'}</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+            refreshIcons();
+        }
+
+        function openLightbox(themeId) {
+            const src = themeImage(themeId);
+            if (!src) return;
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+            refreshIcons();
+        }
+        function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAdminLogin(); } });
+
+        function selectTheme(themeId) {
+            const themeObj = THEMES_DATA.find(t => t.id === themeId);
+            if (!themeObj) return;
+            selectedThemeId = themeId;
+            renderThemeCards();
+            document.getElementById('selected-theme-banner').classList.remove('hidden');
+            document.getElementById('selected-theme-text').textContent = themeObj.title;
+            const customWrapper = document.getElementById('custom-theme-input-wrapper');
+            const customInput = document.getElementById('custom-theme-name');
+            if (themeId === SUGGEST_ID) {
+                customWrapper.classList.remove('hidden');
+                setTimeout(() => customInput.focus(), 350);
+            } else {
+                customWrapper.classList.add('hidden');
+                customInput.value = '';
+            }
+            document.getElementById('vote-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function clearSelection() {
+            selectedThemeId = null;
+            document.getElementById('selected-theme-banner').classList.add('hidden');
+            document.getElementById('custom-theme-input-wrapper').classList.add('hidden');
+        }
+
+        function setSubmitLoading(loading) {
+            const btn = document.getElementById('submit-vote-btn');
+            btn.disabled = loading;
+            btn.innerHTML = loading
+                ? `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>กำลังบันทึกผลโหวต...</span>`
+                : `<i data-lucide="send" class="w-5 h-5"></i><span>ส่งโหวต</span>`;
+            refreshIcons();
+        }
+
+        // =========================================================
+        // VOTE SUBMISSION (เลือกแผนกอย่างเดียว ไม่ต้องกรอกรหัสพนักงาน)
+        // =========================================================
+        async function handleVoteSubmit(e) {
+            e.preventDefault();
+            if (isSubmitting) return;
+
+            if (!selectedThemeId) {
+                showToast('กรุณาแตะเลือกธีมที่ต้องการโหวตก่อนนะครับ 😊', 'error');
+                document.getElementById('themes-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            const department = document.getElementById('voter-dept').value;
+            const suggestion = document.getElementById('voter-suggestion').value.trim();
+            const customTheme = document.getElementById('custom-theme-name').value.trim();
+            if (!department) {
+                showToast('กรุณาเลือกแผนก (Department) ก่อนส่งโหวตครับ', 'error');
+                document.getElementById('voter-dept').focus();
+                return;
+            }
+            if (selectedThemeId === SUGGEST_ID && !customTheme) {
+                showToast('กรุณาระบุชื่อธีมใหม่ที่คุณต้องการเสนอแนะด้วยครับ', 'error');
+                document.getElementById('custom-theme-name').focus();
+                return;
+            }
+
+            const themeObj = THEMES_DATA.find(t => t.id === selectedThemeId);
+            const now = new Date();
+            const timestamp = now.toLocaleDateString('th-TH', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' +
+                              now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            const payload = {
+                timestamp, department,
+                themeId: selectedThemeId,
+                customTheme: selectedThemeId === SUGGEST_ID ? customTheme : '',
+                suggestion,
+                deviceId: getDeviceId()
+            };
+
+            let status;
+            isSubmitting = true;
+            setSubmitLoading(true);
+            try {
+                const res = await api('submitVote', payload);
+                status = (res && res.status) || 'error';
+                if (status === 'error') console.error('submitVote error:', res && res.message);
+            } catch (err) {
+                console.error(err);
+                status = 'error';
+            } finally {
+                isSubmitting = false;
+                setSubmitLoading(false);
+            }
+
+            if (status === 'closed') {
+                showToast('ขออภัย ปิดรับโหวตแล้ว กำลังแสดงผลสรุป', 'warning');
+                loadAppData();
+                return;
+            }
+            if (status === 'duplicate') {
+                safeSet(localStorage, votedKey(), themeObj.title);
+                showToast('เครื่องนี้โหวตไปแล้วครับ (1 เครื่อง โหวตได้ 1 ครั้ง)', 'warning');
+                showPublicView();
+                return;
+            }
+            if (status !== 'success') {
+                showToast('ส่งโหวตไม่สำเร็จ กรุณาลองกดส่งอีกครั้ง', 'error');
+                return;
+            }
+
+            showToast(`บันทึกผลโหวต "${themeObj.title}" เรียบร้อยแล้ว ขอบคุณครับ! 🎉`, 'success');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#F37021', '#FF8C42', '#FACC15', '#10B981'] });
+            }
+            document.getElementById('vote-form').reset();
+            clearSelection();
+            renderThemeCards();
+            if (APP.onePerDevice) {
+                safeSet(localStorage, votedKey(), selectedThemeTitle(themeObj, customTheme));
+                showPublicView();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (adminToken) syncFromGoogleSheet({ silent: true });
+        }
+        function selectedThemeTitle(t, custom) { return t.id === SUGGEST_ID ? 'เสนอ: ' + custom : t.title; }
+
+        // =========================================================
+        // SETTINGS: ปี / ชื่องาน / แผนก / ธีม
+        // =========================================================
+        function loadSettingsForm() {
+            if (!APP) return;
+            document.getElementById('cfg-year').value = APP.year;
+            document.getElementById('cfg-event').value = APP.eventName;
+            document.getElementById('cfg-beta').checked = !!APP.betaMode;
+            document.getElementById('cfg-one-per-device').checked = !!APP.onePerDevice;
+            document.getElementById('cfg-allow-suggestion').checked = !!APP.allowSuggestion;
+            document.getElementById('cfg-departments').value = APP.departments.join('\n');
+            editThemes = clone(APP.themes);
+            renderThemeEditor();
+        }
+
+        function renderThemeEditor() {
+            const list = document.getElementById('cfg-themes-list');
+            document.getElementById('cfg-theme-count').textContent = `(${editThemes.length} ธีม)`;
+            const inp = 'w-full px-3 py-2 rounded-lg border-2 border-slate-200 focus:border-yec-orange focus:outline-none text-sm';
+            list.innerHTML = editThemes.map((t, i) => {
+                const img = themeImage(t.id);
+                const custom = !!customImages[t.id];
+                return `
+                <div class="p-3 sm:p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row gap-4">
+                    <div class="flex sm:flex-col items-center sm:items-stretch gap-2 sm:w-28 shrink-0">
+                        <div class="w-20 sm:w-full poster-frame rounded-xl overflow-hidden bg-slate-200 relative">
+                            ${img ? `<img src="${img}" class="absolute inset-0 w-full h-full object-cover">`
+                                  : `<div class="absolute inset-0 flex items-center justify-center text-[10px] text-slate-500 text-center p-1">ยังไม่มีรูป</div>`}
+                        </div>
+                        <div class="flex flex-col gap-1.5 flex-1">
+                            <label class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-yec-orange text-[11px] font-bold text-slate-700 text-center cursor-pointer">
+                                ${img ? 'เปลี่ยนรูป' : 'อัปโหลดรูป'}
+                                <input type="file" accept="image/*" class="hidden" onchange="onThemeImagePicked(${i}, this)">
+                            </label>
+                            ${custom ? `<button type="button" onclick="resetThemeImage(${i})" class="px-2 py-1 rounded-lg text-[11px] text-slate-500 hover:text-rose-600">ลบรูปที่อัปโหลด</button>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div><label class="text-[11px] font-semibold text-slate-500">ชื่อธีม *</label>
+                            <input class="${inp} font-bold" maxlength="60" value="${escapeHtml(t.title)}" oninput="updateThemeField(${i},'title',this.value)"></div>
+                        <div><label class="text-[11px] font-semibold text-slate-500">ชื่อภาษาอังกฤษ / คำโปรย</label>
+                            <input class="${inp}" maxlength="60" value="${escapeHtml(t.subtitle)}" oninput="updateThemeField(${i},'subtitle',this.value)"></div>
+                        <div><label class="text-[11px] font-semibold text-slate-500">ป้ายกำกับ</label>
+                            <input class="${inp}" maxlength="30" value="${escapeHtml(t.tag)}" oninput="updateThemeField(${i},'tag',this.value)"></div>
+                        <div><label class="text-[11px] font-semibold text-slate-500">สีประจำธีม</label>
+                            <div class="flex items-center gap-2">
+                                <input type="color" value="${escapeHtml(t.accentColor)}" oninput="updateThemeField(${i},'accentColor',this.value)" class="w-12 h-10 rounded-lg border-2 border-slate-200 bg-white cursor-pointer">
+                                <span class="text-xs font-mono text-slate-400">${escapeHtml(t.accentColor)}</span>
+                            </div></div>
+                        <div class="sm:col-span-2"><label class="text-[11px] font-semibold text-slate-500">คำอธิบาย</label>
+                            <textarea rows="2" maxlength="300" class="${inp}" oninput="updateThemeField(${i},'description',this.value)">${escapeHtml(t.description)}</textarea></div>
+                    </div>
+                    <div class="flex sm:flex-col gap-1.5 justify-end sm:justify-start">
+                        <button type="button" title="เลื่อนขึ้น" onclick="moveTheme(${i},-1)" ${i === 0 ? 'disabled' : ''} class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-30"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+                        <button type="button" title="เลื่อนลง" onclick="moveTheme(${i},1)" ${i === editThemes.length - 1 ? 'disabled' : ''} class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 disabled:opacity-30"><i data-lucide="arrow-down" class="w-4 h-4"></i></button>
+                        <button type="button" title="ลบธีม" onclick="deleteTheme(${i})" class="w-9 h-9 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+            refreshIcons();
+        }
+
+        function updateThemeField(i, field, value) { if (editThemes[i]) editThemes[i][field] = value; }
+
+        function moveTheme(i, dir) {
+            const j = i + dir;
+            if (j < 0 || j >= editThemes.length) return;
+            [editThemes[i], editThemes[j]] = [editThemes[j], editThemes[i]];
+            renderThemeEditor();
+        }
+
+        async function deleteTheme(i) {
+            const t = editThemes[i];
+            if (editThemes.length <= 1) { showToast('ต้องมีธีมอย่างน้อย 1 ธีม', 'error'); return; }
+            const ok = await askConfirm('ลบธีมนี้?', `ลบ "<b>${escapeHtml(t.title)}</b>" ออกจากรายการโหวต<br><span class="text-xs text-slate-400">มีผลเมื่อกด "บันทึกการตั้งค่า" — คะแนนที่โหวตไปแล้วยังอยู่ใน Google Sheet</span>`, 'ลบธีม', true);
+            if (!ok) return;
+            editThemes.splice(i, 1);
+            renderThemeEditor();
+        }
+
+        function addThemeRow() {
+            editThemes.push({ id: 't' + Date.now().toString(36), title: 'ธีมใหม่', subtitle: '', tag: '', description: '', accentColor: '#F37021' });
+            renderThemeEditor();
+            const list = document.getElementById('cfg-themes-list');
+            list.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ย่อ + ครอปรูปเป็นแนวตั้ง 9:16 ขนาด 540×960 ก่อนอัปโหลด
+        function resizeToPoster(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    const W = 540, H = 960;
+                    const c = document.createElement('canvas');
+                    c.width = W; c.height = H;
+                    const ctx = c.getContext('2d');
+                    const s = Math.max(W / img.width, H / img.height);
+                    const w = img.width * s, h = img.height * s;
+                    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+                    URL.revokeObjectURL(url);
+                    let out = c.toDataURL('image/webp', 0.8);
+                    if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', 0.85);
+                    resolve(out);
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('อ่านไฟล์รูปไม่ได้')); };
+                img.src = url;
+            });
+        }
+
+        async function onThemeImagePicked(i, input) {
+            const file = input.files && input.files[0];
+            const t = editThemes[i];
+            if (!file || !t) return;
+            showToast('กำลังอัปโหลดรูป...', 'info');
+            try {
+                const dataUrl = await resizeToPoster(file);
+                const res = await api('uploadThemeImage', adminToken, t.id, dataUrl);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                customImages[t.id] = dataUrl;
+                renderThemeEditor();
+                renderThemeCards();
+                showToast('อัปโหลดรูปเรียบร้อยแล้ว', 'success');
+            } catch (err) {
+                showToast('อัปโหลดรูปไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        async function resetThemeImage(i) {
+            const t = editThemes[i];
+            try {
+                const res = await api('removeThemeImage', adminToken, t.id);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                delete customImages[t.id];
+                renderThemeEditor();
+                renderThemeCards();
+                showToast(BUILTIN_IMAGES[t.id] ? 'กลับไปใช้รูปเริ่มต้นแล้ว' : 'ลบรูปแล้ว', 'info');
+            } catch (err) {
+                showToast('ลบรูปไม่สำเร็จ', 'error');
+            }
+        }
+
+        async function saveSettings() {
+            const year = document.getElementById('cfg-year').value.trim();
+            const eventName = document.getElementById('cfg-event').value.trim();
+            const departments = document.getElementById('cfg-departments').value.split('\n').map(s => s.trim()).filter(Boolean);
+            if (!/^\d{4}$/.test(year)) { showToast('ปีต้องเป็นตัวเลข 4 หลัก เช่น 2570', 'error'); return; }
+            if (!departments.length) { showToast('ต้องมีแผนกอย่างน้อย 1 แผนก', 'error'); return; }
+            if (editThemes.some(t => !String(t.title || '').trim())) { showToast('กรุณาใส่ชื่อธีมให้ครบทุกธีม', 'error'); return; }
+
+            if (year !== APP.year) {
+                const ok = await askConfirm('เปลี่ยนปีที่โหวต?',
+                    `เปลี่ยนจาก <b>${escapeHtml(APP.year)}</b> เป็น <b>${escapeHtml(year)}</b><br>ระบบจะเริ่มเก็บผลโหวตในชีตใหม่ <b>Votes_${escapeHtml(year)}</b> และเปิดรับโหวตอัตโนมัติ<br><span class="text-xs text-slate-400">ผลโหวตปี ${escapeHtml(APP.year)} ยังอยู่ครบใน Google Sheet</span>`, 'เปลี่ยนปี');
+                if (!ok) return;
+            }
+
+            const btn = document.getElementById('cfg-save-btn');
+            btn.disabled = true;
+            try {
+                const res = await api('saveAppConfig', adminToken, {
+                    year, eventName, departments,
+                    onePerDevice: document.getElementById('cfg-one-per-device').checked,
+                    betaMode: document.getElementById('cfg-beta').checked,
+                    allowSuggestion: document.getElementById('cfg-allow-suggestion').checked,
+                    themes: editThemes.map(t => ({ ...t, title: String(t.title).trim() }))
+                });
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                if (res.yearChanged) { publicResults = null; votesList = []; }
+                applyConfig(res.config);
+                loadSettingsForm();
+                renderAdminNav();
+                syncFromGoogleSheet({ silent: true });
+                showToast(res.yearChanged ? `บันทึกแล้ว เริ่มโหวตปี ${res.config.year}` : 'บันทึกการตั้งค่าเรียบร้อยแล้ว', 'success');
+            } catch (err) {
+                showToast('บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // =========================================================
+        // REPORT ANALYTICS & CHART.JS RENDERING
+        // =========================================================
+        function updateAllStatsAndCharts() {
+            const totalVotes = votesList.length;
+            const badge = document.getElementById('badge-total-votes');
+            if (badge) badge.textContent = totalVotes;
+            document.getElementById('report-total-votes').textContent = `${totalVotes} คน`;
+
+            const reportDateEl = document.getElementById('report-generated-date');
+            if (reportDateEl) {
+                reportDateEl.textContent = 'อัปเดตข้อมูลเมื่อ: ' + new Date().toLocaleString('th-TH', {
+                    day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                }) + ' น.';
+            }
+
+            // ธีมที่ใช้คำนวณ: ธีมปัจจุบัน + ธีมเก่าที่มีในผลโหวต (เช่น ข้อมูลในคลัง)
+            const voteIds = new Set(votesList.map(v => v.themeId));
+            const base = viewingSheet ? THEMES_DATA.filter(t => voteIds.has(t.id)) : THEMES_DATA.slice();
+            const known = new Set(base.map(t => t.id));
+            votesList.forEach(v => {
+                if (known.has(v.themeId)) return;
+                known.add(v.themeId);
+                const cur = THEMES_DATA.find(t => t.id === v.themeId);
+                base.push(cur || { id: v.themeId, title: v.themeName || v.themeId, subtitle: 'ธีมที่ไม่มีในรายการปัจจุบัน', accentColor: '#94A3B8' });
+            });
+            STAT_THEMES = base;
+            if (reportDateEl && viewingSheet) reportDateEl.textContent += ' · ข้อมูลจากคลัง: ' + viewingSheet;
+            const themeStats = STAT_THEMES.map(t => {
+                const count = votesList.filter(v => v.themeId === t.id).length;
+                const percent = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+                return { ...t, count, percent };
+            });
+            const sortedThemes = [...themeStats].sort((a, b) => b.count - a.count);
+            const realThemes = sortedThemes.filter(t => t.id !== SUGGEST_ID);
+            const leader = realThemes[0];
+
+            if (leader && leader.count > 0) {
+                const tied = realThemes.filter(t => t.count === leader.count);
+                document.getElementById('report-leading-theme').textContent = tied.map(t => t.title).join(' / ');
+                document.getElementById('report-leading-percent').textContent =
+                    `${leader.count} โหวต (${leader.percent}%)` + (tied.length > 1 ? ' — คะแนนเท่ากัน' : '');
+            } else {
+                document.getElementById('report-leading-theme').textContent = 'ยังไม่มีคะแนน';
+                document.getElementById('report-leading-percent').textContent = '0%';
+            }
+
+            // Render Ranking Table
+            const rankingBody = document.getElementById('ranking-table-body');
+            rankingBody.innerHTML = sortedThemes.map((item, idx) => {
+                const rankBadge = idx === 0 && item.count > 0
+                    ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold shadow-sm">1</span>`
+                    : `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold text-xs">${idx + 1}</span>`;
+                return `
+                <tr class="hover:bg-orange-50/40 transition-colors">
+                    <td class="py-3.5 px-4">${rankBadge}</td>
+                    <td class="py-3.5 px-4 font-bold text-slate-800">${escapeHtml(item.title)}</td>
+                    <td class="py-3.5 px-4 text-xs text-slate-500 hidden sm:table-cell">${escapeHtml(item.subtitle)}</td>
+                    <td class="py-3.5 px-4 text-right font-extrabold text-yec-orange">${item.count}</td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-slate-700">${item.percent}%</td>
+                    <td class="py-3.5 px-4 hidden md:table-cell">
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width: ${item.percent}%; background-color: ${item.accentColor};"></div>
+                        </div>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+
+            // Render Custom Suggested Themes List
+            const customListContainer = document.getElementById('custom-themes-list');
+            const customEntries = votesList.filter(v => v.customTheme && v.customTheme.trim() !== '');
+            if (customEntries.length > 0) {
+                customListContainer.innerHTML = customEntries.map(c => `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold shadow-sm">
+                        <span>💡 ${escapeHtml(c.customTheme)}</span>
+                        <span class="text-xs text-slate-400 font-normal">(${escapeHtml(c.department)})</span>
+                    </span>
+                `).join('');
+            } else {
+                customListContainer.innerHTML = `<span class="text-xs text-amber-700/70 italic">ยังไม่มีรายการเสนอแนะธีมใหม่เพิ่มเติม</span>`;
+            }
+
+            // Render Department Summary Cards
+            const deptGrid = document.getElementById('dept-summary-grid');
+            if (deptGrid) {
+                deptGrid.innerHTML = DEPARTMENTS_LIST.map(dept => {
+                    const deptCount = votesList.filter(v => v.department === dept).length;
+                    return `
+                    <div class="bg-white p-3 rounded-xl border border-orange-100 shadow-sm flex flex-col justify-between">
+                        <div class="text-xs font-semibold text-slate-600 line-clamp-1" title="${escapeHtml(dept)}">${escapeHtml(dept)}</div>
+                        <div class="mt-1 flex items-baseline justify-between">
+                            <span class="text-lg font-extrabold ${deptCount > 0 ? 'text-yec-orange' : 'text-slate-300'}">${deptCount}</span>
+                            <span class="text-[11px] text-slate-400">คน</span>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // Filter voters by selected department in Report Table
+            const deptFilterEl = document.getElementById('report-dept-filter');
+            const selectedFilterDept = deptFilterEl ? deptFilterEl.value : 'ALL';
+            const filteredVoters = selectedFilterDept === 'ALL'
+                ? votesList
+                : votesList.filter(v => v.department === selectedFilterDept);
+
+            // Render Voters Log Table (Showing Employee ID & Department)
+            const votersBody = document.getElementById('voters-table-body');
+            if (filteredVoters.length === 0) {
+                votersBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-sm">ยังไม่มีข้อมูลการโหวตในแผนก ${escapeHtml(selectedFilterDept)}</td></tr>`;
+            } else {
+                votersBody.innerHTML = filteredVoters.map((v, idx) => {
+                    const displayTheme = v.customTheme ? `${escapeHtml(v.themeName)}: <span class="text-yec-orange font-bold">${escapeHtml(v.customTheme)}</span>` : `<span class="font-semibold text-slate-800">${escapeHtml(v.themeName)}</span>`;
+                    return `
+                    <tr class="hover:bg-orange-50/40 transition-colors">
+                        <td class="py-3 px-4 text-slate-400 text-xs">${filteredVoters.length - idx}</td>
+                        <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(v.timestamp)}</td>
+                        <td class="py-3 px-4 text-xs font-semibold text-slate-700">${escapeHtml(v.department)}</td>
+                        <td class="py-3 px-4 text-xs sm:text-sm">${displayTheme}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">${v.suggestion ? escapeHtml(v.suggestion) : '<span class="text-slate-300">-</span>'}</td>
+                    </tr>
+                    `;
+                }).join('');
+            }
+
+            renderCharts(sortedThemes);
+        }
+
+        // RENDER BAR & DOUGHNUT CHARTS
+        function renderCharts(sortedThemes) {
+            if (typeof Chart === 'undefined') return;
+
+            const labels = sortedThemes.map(t => t.title);
+            const dataValues = sortedThemes.map(t => t.count);
+            const bgColors = sortedThemes.map(t => t.accentColor);
+
+            const barCtx = document.getElementById('barChart');
+            if (barCtx) {
+                if (barChartInstance) barChartInstance.destroy();
+                barChartInstance = new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'จำนวนผู้โหวต (คน)',
+                            data: dataValues,
+                            backgroundColor: bgColors,
+                            borderRadius: 10,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1, font: { family: 'Prompt' } },
+                                grid: { color: '#F1F5F9' }
+                            },
+                            x: {
+                                ticks: { font: { family: 'Prompt', size: 11 } },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const doughnutCtx = document.getElementById('doughnutChart');
+            if (doughnutCtx) {
+                if (doughnutChartInstance) doughnutChartInstance.destroy();
+                doughnutChartInstance = new Chart(doughnutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: dataValues,
+                            backgroundColor: bgColors,
+                            borderWidth: 3,
+                            borderColor: '#FFFFFF'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '62%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: { family: 'Prompt', size: 11 },
+                                    padding: 12,
+                                    usePointStyle: true
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // =========================================================
+        // EXPORT REPORT: PNG IMAGE, EXCEL (.XLSX), AND PDF
+        // =========================================================
+        async function exportReportAsImage() {
+            const area = document.getElementById('report-export-area');
+            if (!area || typeof html2canvas === 'undefined') {
+                showToast('ไม่พบเครื่องมือสร้างไฟล์รูปภาพ กรุณารอสักครู่แล้วลองใหม่', 'error');
+                return;
+            }
+            showToast('กำลังสร้างไฟล์รูปภาพรีพอต (.PNG)...', 'info');
+            try {
+                const canvas = await html2canvas(area, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFFFFF'
+                });
+                const link = document.createElement('a');
+                link.download = `YEC-ThemeVote${APP.year}-Report-${new Date().toISOString().slice(0, 10)}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('ดาวน์โหลดไฟล์รูปภาพรีพอตเรียบร้อยแล้ว!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('เกิดข้อผิดพลาดในการสร้างไฟล์รูปภาพ', 'error');
+            }
+        }
+
+        function exportReportAsExcel() {
+            if (typeof XLSX === 'undefined') {
+                showToast('ไม่พบไลบรารี Excel กรุณารอสักครู่แล้วลองใหม่', 'error');
+                return;
+            }
+            try {
+                const totalVotes = votesList.length;
+                const rankedSummary = STAT_THEMES.map(t => {
+                    const count = votesList.filter(v => v.themeId === t.id).length;
+                    const percent = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(2) + '%' : '0.00%';
+                    return {
+                        'ธีม': t.title,
+                        'รายละเอียด': t.subtitle,
+                        'จำนวนคะแนนโหวต (คน)': count,
+                        'สัดส่วนเปอร์เซ็นต์': percent
+                    };
+                }).sort((a, b) => b['จำนวนคะแนนโหวต (คน)'] - a['จำนวนคะแนนโหวต (คน)'])
+                  .map((item, idx) => ({ 'อันดับ': idx + 1, ...item }));
+
+                // Sheet 2: Detailed Voters & Suggestions (Using Employee ID)
+                const detailRows = votesList.map((v, idx) => ({
+                    'ลำดับ': idx + 1,
+                    'วัน-เวลาที่โหวต': v.timestamp,
+                    'แผนก (Department)': v.department,
+                    'ธีมที่เลือก': v.themeName,
+                    'ธีมที่เสนอแนะเพิ่มเติม': v.customTheme || '-',
+                    'ข้อเสนอแนะงานปีใหม่': v.suggestion || '-'
+                }));
+
+                const wb = XLSX.utils.book_new();
+                const wsSummary = XLSX.utils.json_to_sheet(rankedSummary);
+                const wsDetails = XLSX.utils.json_to_sheet(detailRows);
+
+                // Auto-size columns nicely
+                wsSummary['!cols'] = [{ wch: 10 }, { wch: 28 }, { wch: 26 }, { wch: 22 }, { wch: 22 }];
+                wsDetails['!cols'] = [{ wch: 8 }, { wch: 20 }, { wch: 32 }, { wch: 24 }, { wch: 28 }, { wch: 45 }];
+
+                XLSX.utils.book_append_sheet(wb, wsSummary, 'สรุปคะแนนโหวต');
+                XLSX.utils.book_append_sheet(wb, wsDetails, 'รายชื่อผู้โหวต');
+                XLSX.writeFile(wb, `YEC-ThemeVote${APP.year}-Report-${new Date().toISOString().slice(0, 10)}.xlsx`);
+                showToast('ดาวน์โหลดไฟล์ Excel (.XLSX) เรียบร้อยแล้ว!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('เกิดข้อผิดพลาดในการสร้างไฟล์ Excel', 'error');
+            }
+        }
+
+        async function exportReportAsPDF() {
+            const area = document.getElementById('report-export-area');
+            if (!area || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+                showToast('ไม่พบเครื่องมือสร้างไฟล์ PDF กรุณารอสักครู่แล้วลองใหม่', 'error');
+                return;
+            }
+            showToast('กำลังสร้างไฟล์ PDF รีพอตสรุปผล...', 'info');
+            try {
+                const canvas = await html2canvas(area, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFFFFF'
+                });
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pdfWidth = pdf.internal.pageSize.getWidth();
+                const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+                let heightLeft = pdfHeight;
+                let position = 0;
+                const pageHeight = pdf.internal.pageSize.getHeight();
+
+                pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+                heightLeft -= pageHeight;
+
+                while (heightLeft > 0) {
+                    position = heightLeft - pdfHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+                    heightLeft -= pageHeight;
+                }
+
+                pdf.save(`YEC-ThemeVote${APP.year}-Report-${new Date().toISOString().slice(0, 10)}.pdf`);
+                showToast('ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('เกิดข้อผิดพลาดในการสร้างไฟล์ PDF', 'error');
+            }
+        }
+
+        // =========================================================
+        // DATA MANAGEMENT: คลังข้อมูล / รีเซ็ต
+        // =========================================================
+        function sheetLabel(name) {
+            let m = name.match(/^Votes_(\d{4})$/);
+            if (m) return { title: 'ผลโหวตปี ' + m[1], sub: name };
+            m = name.match(/^Archive_(\d{4})_(\d{4})-(\d{2})-(\d{2})_(\d{2})(\d{2})(?:_(\d+))?$/);
+            if (m) return { title: `คลัง ปี ${m[1]} · เก็บเมื่อ ${m[4]}/${m[3]}/${m[2]} ${m[5]}:${m[6]} น.` + (m[7] ? ` (#${m[7]})` : ''), sub: name };
+            return { title: name, sub: '' };
+        }
+
+        function renderDataSheets() {
+            const box = document.getElementById('data-sheets-list');
+            box.innerHTML = dataSheets.map(d => {
+                const lb = sheetLabel(d.name);
+                return `
+                <div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${d.current ? 'bg-orange-50/70' : 'bg-white'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <i data-lucide="${d.current ? 'file-check-2' : 'archive'}" class="w-5 h-5 shrink-0 ${d.current ? 'text-yec-orange' : 'text-sky-600'}"></i>
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 text-sm truncate">${escapeHtml(lb.title)} ${d.current ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-yec-orange text-white">ใช้งานอยู่</span>' : ''}</div>
+                            <div class="text-[11px] text-slate-400 font-mono">${escapeHtml(lb.sub)} · ${d.rows} รายการ</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="viewDataSheet('${d.current ? '' : escapeHtml(d.name)}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-yec-orange text-xs font-bold text-slate-700 flex items-center gap-1"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>ดูรีพอต</button>
+                        ${d.current ? '' : `<button onclick="handleDeleteArchive('${escapeHtml(d.name)}')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>ลบ</button>`}
+                    </div>
+                </div>`;
+            }).join('') || '<div class="p-4 text-sm text-slate-400">ยังไม่มีข้อมูล</div>';
+            renderReportSource();
+            refreshIcons();
+        }
+
+        function renderReportSource() {
+            const sel = document.getElementById('report-source');
+            sel.innerHTML = dataSheets.map(d => {
+                const lb = sheetLabel(d.name);
+                return `<option value="${d.current ? '' : escapeHtml(d.name)}">${d.current ? '📊 ข้อมูลปัจจุบัน — ' : '🗄️ '}${escapeHtml(lb.title)} (${d.rows})</option>`;
+            }).join('');
+            sel.value = viewingSheet;
+        }
+
+        function changeReportSource(name) {
+            viewingSheet = name || '';
+            votesList = [];
+            renderVoteControl();
+            updateAllStatsAndCharts();
+            syncFromGoogleSheet({ silent: true });
+        }
+
+        function viewDataSheet(name) {
+            viewingSheet = name || '';
+            switchTab('report');
+        }
+
+        function afterDataReset(res) {
+            viewingSheet = '';
+            publicResults = null;
+            resultsConfettiShown = false;
+            votesList = [];
+            if (res.config) applyConfig(res.config);
+            if (res.dataSheets) { dataSheets = res.dataSheets; renderDataSheets(); }
+            renderAdminNav();
+            syncFromGoogleSheet({ silent: true });
+        }
+
+        async function handleArchive() {
+            const ok = await askConfirm('เก็บเข้าคลัง & เริ่มนับใหม่?',
+                `ผลโหวตปัจจุบันจะถูกย้ายไปเก็บเป็น<b>ชีตคลัง</b> (ดูย้อนหลังได้) แล้วเริ่มนับใหม่จาก 0<br>ระบบจะ<b>เปิดรับโหวต</b>อีกครั้ง และทุกเครื่องโหวตได้ใหม่`, 'เก็บเข้าคลัง');
+            if (!ok) return;
+            try {
+                const res = await api('archiveVotes', adminToken);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                afterDataReset(res);
+                showToast(`เก็บ ${res.count} รายการเข้าคลังแล้ว เริ่มนับใหม่เรียบร้อย`, 'success');
+            } catch (err) {
+                showToast('เก็บเข้าคลังไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        async function handleReset() {
+            const ok = await askConfirm('รีเซ็ตข้อมูลโหวต (ลบถาวร)?',
+                `ผลโหวตปี <b>${escapeHtml(APP.year)}</b> ทั้งหมดจะถูก<b class="text-rose-600">ลบทิ้งถาวร กู้คืนไม่ได้</b><br>ถ้าต้องการเก็บไว้ดูย้อนหลัง ให้ใช้ "เก็บเข้าคลัง" แทน<br><br>พิมพ์ <b>${escapeHtml(APP.year)}</b> เพื่อยืนยัน`,
+                'ลบถาวร', true, APP.year);
+            if (!ok) return;
+            try {
+                const res = await api('resetVotes', adminToken, APP.year);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                afterDataReset(res);
+                showToast(`รีเซ็ตแล้ว ลบ ${res.deleted} รายการ เริ่มนับใหม่เรียบร้อย`, 'success');
+            } catch (err) {
+                showToast('รีเซ็ตไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        async function handleDeleteArchive(name) {
+            const lb = sheetLabel(name);
+            const ok = await askConfirm('ลบข้อมูลในคลัง?', `ลบ <b>${escapeHtml(lb.title)}</b><br><span class="text-xs text-slate-400">${escapeHtml(name)} — ลบแล้วกู้คืนไม่ได้</span>`, 'ลบ', true);
+            if (!ok) return;
+            try {
+                const res = await api('deleteArchive', adminToken, name);
+                if (res.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (res.status !== 'success') throw new Error(res.message || 'error');
+                if (viewingSheet === name) viewingSheet = '';
+                dataSheets = res.dataSheets || [];
+                renderDataSheets();
+                showToast('ลบข้อมูลในคลังแล้ว', 'info');
+            } catch (err) {
+                showToast('ลบไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        // =========================================================
+        // GOOGLE SHEET SYNC (เฉพาะเจ้าหน้าที่ — ต้องมี token)
+        // =========================================================
+        function updateSheetStatusUI() {
+            const badge = document.getElementById('report-storage-badge');
+            if (USE_SHEET) {
+                badge.textContent = 'Connected: Google Sheet Cloud';
+                badge.className = 'text-xs font-bold text-emerald-600';
+                return;
+            }
+            badge.textContent = 'Local Test Mode';
+            badge.className = 'text-xs font-bold text-yec-orange';
+            document.getElementById('sheet-status-banner').className = 'p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+            document.getElementById('sheet-status-ping').className = 'w-3 h-3 rounded-full bg-amber-400 shrink-0';
+            const t = document.getElementById('sheet-status-title');
+            t.textContent = 'สถานะ: โหมดทดสอบในเครื่อง (ไม่ได้รันผ่าน Apps Script)';
+            t.className = 'text-sm font-bold text-amber-900';
+            const d = document.getElementById('sheet-status-desc');
+            d.textContent = 'เปิดผ่าน URL ของ Apps Script Web App เพื่อบันทึกลง Google Sheet จริง';
+            d.className = 'text-xs text-amber-700';
+        }
+
+        async function syncFromGoogleSheet(opts = {}) {
+            const silent = !!opts.silent;
+            if (!adminToken) return;
+            if (!silent) showToast('กำลังดึงข้อมูลล่าสุด...', 'info');
+            try {
+                let data = await api('getVotes', adminToken, viewingSheet);
+                if (data && data.status === 'error' && viewingSheet) {   // ชีตในคลังถูกลบไปแล้ว
+                    viewingSheet = '';
+                    data = await api('getVotes', adminToken, '');
+                }
+                if (data && data.status === 'unauthorized') { handleSessionExpired(); return; }
+                if (!data || data.status !== 'success' || !Array.isArray(data.votes)) {
+                    throw new Error((data && data.message) || 'Invalid response');
+                }
+                if (data.config && (!APP || JSON.stringify(data.config) !== JSON.stringify(APP))) {
+                    applyConfig(data.config);
+                    if (currentTab === 'report') renderVoteControl();
+                }
+                if (Array.isArray(data.dataSheets)) { dataSheets = data.dataSheets; renderDataSheets(); }
+                renderVoteControl();
+                votesList = data.votes
+                    .filter(item => item && item.themeId)
+                    .map(item => ({
+                        timestamp: String(item.timestamp || ''),
+                        department: item.department || '-',
+                        themeId: item.themeId,
+                        themeName: item.themeName || '-',
+                        customTheme: item.customTheme || '',
+                        suggestion: item.suggestion || ''
+                    }))
+                    .reverse();
+                renderAdminNav();
+                updateAllStatsAndCharts();
+
+                const curSheet = dataSheets.find(d => d.current);
+                const curCount = curSheet ? curSheet.rows : votesList.length;
+                document.getElementById('settings-row-count').textContent = `${curCount} รายการ`;
+                document.getElementById('dm-current-count').textContent = curCount;
+                const linkEl = document.getElementById('settings-sheet-link');
+                if (data.sheetUrl) { linkEl.href = data.sheetUrl; linkEl.textContent = data.sheetName || 'เปิด Google Sheet'; }
+
+                if (!silent) {
+                    showToast(votesList.length > 0
+                        ? `ซิงค์ข้อมูลสำเร็จ! พบทั้งหมด ${votesList.length} รายการ`
+                        : 'เชื่อมต่อสำเร็จ (ยังไม่มีผลโหวตปีนี้)', votesList.length > 0 ? 'success' : 'info');
+                }
+            } catch (err) {
+                console.error(err);
+                if (!silent) showToast('ดึงข้อมูลไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+            }
+        }
+
+        // HELPER: TOAST
+        function showToast(message, type = 'success') {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                container.className = 'fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-[80] flex flex-col gap-2 sm:max-w-sm';
+                document.body.appendChild(container);
+            }
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-700',
+                error: 'bg-rose-600 text-white border-rose-700',
+                warning: 'bg-amber-500 text-white border-amber-600',
+                info: 'bg-slate-800 text-white border-slate-900'
+            };
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // HELPER: XSS SANITIZATION
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
 </body>
 </html>
