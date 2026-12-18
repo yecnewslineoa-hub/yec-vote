@@ -192,7 +192,7 @@
                 <p class="text-sm text-slate-500">แตะเลือกธีม 1 ธีม เลือกแผนก แล้วกดส่งโหวต</p>
             </div>
 
-            <div id="themes-grid" class="grid grid-cols-3 xl:grid-cols-4 gap-5"></div>
+            <div id="themes-grid" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 max-w-6xl mx-auto"></div>
 
             <form id="vote-form" onsubmit="handleVoteSubmit(event)" novalidate
                 class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-orange-100 space-y-5 max-w-3xl mx-auto scroll-mt-24">
@@ -228,11 +228,6 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="voter-suggestion" class="block text-sm font-semibold text-slate-700 mb-1.5">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label>
-                    <textarea id="voter-suggestion" rows="3" maxlength="500" placeholder="อยากให้มีกิจกรรม เกม หรือของรางวัลอะไรในงานบ้าง?"
-                        class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-yec-orange focus:outline-none transition-colors text-sm"></textarea>
-                </div>
 
                 <button type="submit" id="submit-vote-btn"
                     class="w-full py-3.5 rounded-2xl bg-yec-orange hover:bg-yec-dark text-white font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-wait">
@@ -559,7 +554,7 @@
             <div class="flex items-center gap-2 font-semibold text-slate-700">
                 <span class="w-3 h-3 rounded-full bg-yec-orange"></span>
                 <span>บริษัท ยามาโตะ อีสเทิร์น จำกัด (YEC YAMATO EASTERN)</span>
-                <span class="text-[10px] font-semibold text-slate-400">v1.1</span>
+                <span class="text-[10px] font-semibold text-slate-400">v1.2</span>
             </div>
             <button onclick="showDevicePicker()" class="flex items-center gap-1.5 text-slate-500 hover:text-yec-orange">
                 <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
@@ -827,7 +822,7 @@
             document.getElementById('footer-inner').className = wrap + ' flex flex-col items-center justify-between gap-3 text-xs text-slate-500' + (mobile ? '' : ' sm:flex-row sm:text-sm');
             // แท็บเจ้าหน้าที่ใช้หน้ากว้างเสมอ ส่วนหน้าสาธารณะปรับตามอุปกรณ์
             document.getElementById('app-main').className = (currentTab === 'vote' ? wrap : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8') + (mobile ? ' py-5' : ' py-8');
-            document.getElementById('themes-grid').className = mobile ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-3 xl:grid-cols-4 gap-5';
+            document.getElementById('themes-grid').className = mobile ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 max-w-6xl mx-auto';
             document.getElementById('vote-heading').className = mobile ? 'text-xl font-extrabold text-slate-800' : 'text-3xl font-extrabold text-slate-800';
             document.getElementById('device-mode-label').textContent = mobile ? 'โหมดมือถือ · เปลี่ยนเป็นคอมพิวเตอร์' : 'โหมดคอมพิวเตอร์ · เปลี่ยนเป็นมือถือ';
             renderThemeCards();
@@ -1156,27 +1151,27 @@
                 else art = `<div class="absolute inset-0 flex items-center justify-center text-center p-4 font-extrabold ${mobile ? 'text-lg' : 'text-2xl'}" style="background:linear-gradient(180deg,${theme.accentColor}14,${theme.accentColor}38);color:${theme.accentColor}">${escapeHtml(theme.title)}</div>`;
                 const zoomBtn = img
                     ? `<button type="button" onclick="event.stopPropagation(); openLightbox('${theme.id}')" title="ดูภาพใหญ่"
-                          class="absolute bottom-2 right-2 z-10 ${mobile ? 'w-8 h-8' : 'w-9 h-9'} rounded-full bg-white/90 text-slate-700 hover:text-yec-orange shadow flex items-center justify-center">
-                          <i data-lucide="maximize-2" class="w-4 h-4"></i></button>` : '';
+                          class="absolute ${mobile ? 'bottom-1 right-1 w-6 h-6' : 'bottom-2 right-2 w-8 h-8'} z-10 rounded-full bg-white/90 text-slate-700 hover:text-yec-orange shadow flex items-center justify-center">
+                          <i data-lucide="maximize-2" class="${mobile ? 'w-3 h-3' : 'w-4 h-4'}"></i></button>` : '';
                 return `
                 <div onclick="selectTheme('${theme.id}')" id="card-${theme.id}"
-                    class="theme-card bg-white ${mobile ? 'rounded-2xl' : 'rounded-3xl'} overflow-hidden border-2 ${isSelected ? 'selected border-yec-orange' : 'border-orange-100/80'} shadow-md flex flex-col relative group">
+                    class="theme-card bg-white ${mobile ? 'rounded-xl' : 'rounded-2xl'} overflow-hidden border-2 ${isSelected ? 'selected border-yec-orange' : 'border-orange-100/80'} shadow-md flex flex-col relative group">
                     <div class="poster-frame relative w-full overflow-hidden bg-slate-100">
                         ${art}
-                        <div class="absolute top-2 right-2 z-10 ${mobile ? 'w-7 h-7' : 'w-8 h-8'} rounded-full flex items-center justify-center transition-all ${isSelected ? 'bg-yec-orange text-white scale-110 shadow-lg' : 'bg-white/90 text-slate-300 group-hover:text-yec-orange shadow'}">
-                            <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                        <div class="absolute ${mobile ? 'top-1 right-1 w-5 h-5' : 'top-2 right-2 w-7 h-7'} z-10 rounded-full flex items-center justify-center transition-all ${isSelected ? 'bg-yec-orange text-white scale-110 shadow-lg' : 'bg-white/90 text-slate-300 group-hover:text-yec-orange shadow'}">
+                            <i data-lucide="check" class="${mobile ? 'w-3 h-3' : 'w-4 h-4'} stroke-[3]"></i>
                         </div>
                         ${zoomBtn}
                     </div>
-                    <div class="${mobile ? 'p-2.5 space-y-2' : 'p-4 space-y-3'} flex-grow flex flex-col justify-between">
+                    <div class="${mobile ? 'p-1.5 space-y-1.5' : 'p-3 space-y-2'} flex-grow flex flex-col justify-between">
                         <div>
-                            ${theme.tag ? `<span class="inline-block ${mobile ? 'text-[10px] px-2' : 'text-[11px] px-2.5'} font-bold py-0.5 rounded-full" style="background:${theme.accentColor}1A;color:${theme.accentColor}">${escapeHtml(theme.tag)}</span>` : ''}
-                            <h3 class="${mobile ? 'text-sm mt-1' : 'text-lg mt-1.5'} font-extrabold text-slate-800 group-hover:text-yec-orange transition-colors leading-snug">${escapeHtml(theme.title)}</h3>
-                            ${mobile ? '' : `<p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">${escapeHtml(theme.description)}</p>`}
+                            ${theme.tag && !mobile ? `<span class="inline-block text-[10px] px-2 font-bold py-0.5 rounded-full" style="background:${theme.accentColor}1A;color:${theme.accentColor}">${escapeHtml(theme.tag)}</span>` : ''}
+                            <h3 class="${mobile ? 'text-[11px] leading-tight' : 'text-sm mt-1 leading-snug'} font-extrabold text-slate-800 group-hover:text-yec-orange transition-colors">${escapeHtml(theme.title)}</h3>
+                            ${mobile ? '' : `<p class="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-2">${escapeHtml(theme.description)}</p>`}
                         </div>
-                        <button type="button" class="w-full ${mobile ? 'py-2 text-xs' : 'py-2.5 text-sm'} rounded-xl font-bold transition-all flex items-center justify-center gap-1.5 ${isSelected ? 'bg-yec-orange text-white shadow-md' : 'bg-orange-50 text-yec-orange group-hover:bg-yec-orange group-hover:text-white'}">
-                            <i data-lucide="${isSelected ? 'check-circle-2' : 'mouse-pointer-click'}" class="w-4 h-4"></i>
-                            <span>${isSelected ? 'เลือกแล้ว' : 'เลือกธีมนี้'}</span>
+                        <button type="button" class="w-full ${mobile ? 'py-1 text-[10px] rounded-md' : 'py-1.5 text-xs rounded-lg'} font-bold transition-all flex items-center justify-center gap-1.5 ${isSelected ? 'bg-yec-orange text-white shadow-md' : 'bg-orange-50 text-yec-orange group-hover:bg-yec-orange group-hover:text-white'}">
+                            ${mobile ? '' : `<i data-lucide="${isSelected ? 'check-circle-2' : 'mouse-pointer-click'}" class="w-3.5 h-3.5"></i>`}
+                            <span>${isSelected ? 'เลือกแล้ว' : (mobile ? 'เลือก' : 'เลือกธีมนี้')}</span>
                         </button>
                     </div>
                 </div>`;
@@ -1241,7 +1236,7 @@
                 return;
             }
             const department = document.getElementById('voter-dept').value;
-            const suggestion = document.getElementById('voter-suggestion').value.trim();
+            const suggestion = '';   // ตัดช่องข้อเสนอแนะออกจากฟอร์มแล้ว
             const customTheme = document.getElementById('custom-theme-name').value.trim();
             if (!department) {
                 showToast('กรุณาเลือกแผนก (Department) ก่อนส่งโหวตครับ', 'error');
